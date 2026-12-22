@@ -1,0 +1,30 @@
+{
+  "raw": {
+    "source": "D:\\EMSI-RelatedGeneralFiles-S9\\Vision Artificielle\\Projet\\outputs\\videos\\demo_posture.mp4",
+    "frames_processed": 72,
+    "duration_s": 2.22,
+    "fps_moyen": 32.4,
+    "counts": {
+      "debout": 27,
+      "assis": 21,
+      "bras_leves": 22
+    },
+    "model_key": "svm",
+    "smooth": false,
+    "output_video": null
+  },
+  "smooth": {
+    "source": "D:\\EMSI-RelatedGeneralFiles-S9\\Vision Artificielle\\Projet\\outputs\\videos\\demo_posture.mp4",
+    "frames_processed": 72,
+    "duration_s": 2.45,
+    "fps_moyen": 29.44,
+    "counts": {
+      "debout": 27,
+      "assis": 23,
+      "bras_leves": 20
+    },
+    "model_key": "svm",
+    "smooth": true,
+    "output_video": null
+  }
+}

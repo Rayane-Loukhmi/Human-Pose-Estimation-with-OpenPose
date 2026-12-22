@@ -1,5 +1,32 @@
 # Données du projet
 
+## Version 2 — Sujet 9 : MPII Human Pose
+
+| Élément | Rôle | Emplacement / origine |
+|---|---|---|
+| `mpii/manifest.json` | Sélection de 450 images, classes, vidéos, sources | Généré par `scripts/prepare_mpii_subset.py` |
+| `mpii/examples/` + `examples.csv` | 9 images de démonstration (3 par classe) | MPII via miroir Hugging Face Voxel51 |
+| `mpii/processed/landmarks_33.csv` | 33 points MediaPipe bruts (image + monde) | Généré par `scripts/extract_posture_features.py` |
+| `mpii/processed/features.csv` | 413 poses, features normalisées 99 dimensions | Généré |
+| `mpii/images/` | 450 images brutes téléchargées | **Non versionné** ; restauré par `prepare_mpii_subset.py` |
+| `mpii/official/`, `mpii/mpii_*.json`, archives | Annotations sources MPI / MMPose | **Non versionnés** ; téléchargés par le script |
+
+**Source MPII** : <https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning/software-and-datasets/mpii-human-pose-dataset>.
+**Miroir images** : <https://huggingface.co/datasets/Voxel51/MPII_Human_Pose_Dataset>.
+**Licence** : annotations pour la recherche, usage commercial interdit ; images © leurs auteurs d'origine.
+
+```powershell
+py -3.12 scripts/prepare_mpii_subset.py
+py -3.12 scripts/extract_posture_features.py
+py -3.12 scripts/train_posture_classifier.py
+```
+
+La sélection est déterministe (hachage SHA-256) et sépare les vidéos sources entre train et test.
+Les compteurs avant extraction sont 360 train / 90 test (3 × 120 et 3 × 30). Après détection MediaPipe :
+335 train / 78 test (413 poses exploitables sur 450).
+
+## Version 1 — OpenPose BODY_25
+
 ## Contenu
 
 | Élément | Rôle | Origine |

@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-22 16:53:54",
+  "framework": "MediaPipe Pose (BlazePose) — solutions.pose.Pose",
+  "model_complexity": 1,
+  "static_image_mode": true,
+  "resolution_max": [
+    960,
+    720
+  ],
+  "landmark_count": 33,
+  "feature_version": "mp33-world-hip-torso-v1",
+  "feature_dimension": 99,
+  "images_manifest": 450,
+  "images_processed": 450,
+  "detected": 413,
+  "detection_rate": 0.9178,
+  "detection_by_split_class": {
+    "train": {
+      "assis": {
+        "detected": 113,
+        "total": 120
+      },
+      "bras_leves": {
+        "detected": 110,
+        "total": 120
+      },
+      "debout": {
+        "detected": 112,
+        "total": 120
+      }
+    },
+    "val": {
+      "assis": {
+        "detected": 22,
+        "total": 30
+      },
+      "bras_leves": {
+        "detected": 28,
+        "total": 30
+      },
+      "debout": {
+        "detected": 28,
+        "total": 30
+      }
+    }
+  },
+  "latency_ms": {
+    "moyenne": 40.79,
+    "mediane": 40.51,
+    "p95": 48.29
+  },
+  "failures": [
+    {
+      "image": "000249545.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "001215447.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "034190528.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "034398298.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "039748799.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "052767747.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "067532353.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "069363484.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "092913952.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "095413808.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "025683157.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "030983977.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "070302862.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "071613506.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "076652732.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "077389867.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "083558861.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "089323615.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "098000546.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "098549627.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "007065879.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "021644308.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "030946955.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "034739736.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "048969004.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "068743686.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "072903762.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "088969373.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "093226784.jpg",
+      "reason": "aucune pose MediaPipe"
+    },
+    {
+      "image": "019644132.jpg",
+      "reason": "aucune pose MediaPipe"
+    }
+  ],
+  "feature_definition": "33 points monde × (x, y, z), centrés sur le bassin, divisés par la longueur du tronc.",
+  "note": "L’ordre des 33 points suit MediaPipe Pose ; voir src/pose_mediapipe.py."
+}

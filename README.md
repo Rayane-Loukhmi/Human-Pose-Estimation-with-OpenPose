@@ -1,248 +1,199 @@
-# PoseVision — Estimation de pose humaine 2D avec OpenPose BODY_25
+# PoseVision Posture — Sujet 9
 
-**Projet d'ingénierie — Vision Artificielle — Filière IA & Big Data (EMSI)**  
-Année universitaire 2026–2027
+**Human Pose Estimation with OpenPose (Image / Vidéo)**  
+**Prétraitement vidéo → MediaPipe Pose 33 points 3D → KNN / SVM → reconnaissance de posture en temps réel**
 
-![Aperçu des sorties PoseVision](outputs/figures/teaser.png)
+Projet d'ingénierie — **Vision Artificielle** — Filière **IA & Big Data** — EMSI — 2026–2027
 
-> **En une phrase.** PoseVision transforme une image en squelettes humains structurés (25 points
-> BODY_25), puis en indicateurs de posture, avec une évaluation reproductible et une interface
-> de démonstration en français.
+![Exemple de reconnaissance de posture](outputs/examples/posture_bras_leves.jpg)
+
+> Cette version 2 suit le **sujet 9** : MediaPipe Pose (BlazePose) extrait 33 points 3D sur CPU, un filtre
+> One Euro stabilise les coordonnées, puis un classifieur **KNN ou SVM** entraîné sur **MPII Human Pose**
+> reconnaît la posture **Debout**, **Assis** ou **Bras levés**, en image, vidéo ou webcam. La version 1
+> OpenPose BODY_25 reste disponible comme complément méthodologique.
 
 ## Résultats clés
 
-Évaluation sur **24 images COCO val2017** (une personne annotée par image, 342 points, trois strates
-de surface), modèle BODY_25 pré-entraîné, entrée 368 px, CPU :
+| Indicateur | Résultat |
+|---|---:|
+| Accuracy SVM RBF (test tenu à l'écart) | **73,1 %** — IC 95 % : 62,8–82,0 % |
+| F1 macro SVM | **71,8 %** |
+| Accuracy KNN (k = 9, distance) | 66,7 % — F1 macro 66,2 % |
+| Baseline majoritaire | 28,2 % |
+| Images MPII sélectionnées | 450 (360 train / 90 test), 3 classes équilibrées |
+| Poses MediaPipe exploitables | 413 / 450 (91,8 %) |
+| Latence médiane MediaPipe, CPU | 40,5 ms par image |
+| Réduction du sautillement par One Euro | **−76,5 %** sur une séquence MPII perturbée |
+| Changements de classe sur la séquence test | 2 → 0 |
+| Débit vidéo de démonstration, CPU | ≈ 33 images/s (MediaPipe + One Euro + SVM) |
 
-| Indicateur | Valeur | IC 95 % (bootstrap, 5 000 tirages) |
-|---|---:|---:|
-| PCK @ 0,10 | **81,4 %** | 70,7 % – 90,4 % |
-| OKS moyen | **0,759** | 0,661 – 0,840 |
-| Images avec OKS ≥ 0,50 | 22 / 24 (91,7 %) | — |
-| Points prédits (confiance ≥ 0,1) | 294 / 342 (86,0 %) | — |
-| Latence médiane, une image, CPU 368 px | 0,467 s | (p95 : 0,529 s) |
+Le SVM est retenu comme modèle par défaut ; le KNN reste sélectionnable dans l'application.
 
-Ces chiffres décrivent un petit échantillon **dans le domaine d'entraînement COCO** : ils ne constituent
-pas une comparaison au leaderboard COCO et ne mesurent pas les faux positifs. Les limites sont
-discutées dans le rapport.
+## Les quatre phases du sujet, réalisées
 
-## Ce que contient le projet
+1. **Prétraitement** — normalisation de la résolution (≤ 960 × 720), filtre One Euro sur les 99 coordonnées,
+   vote majoritaire glissant sur sept prédictions (`src/pose_mediapipe.py`, `src/temporal_filter.py`, `src/realtime.py`).
+2. **Extraction de caractéristiques** — 33 points MediaPipe Pose en 3D sur CPU (coordonnées image et monde,
+   visibilité), puis normalisation par le bassin et la longueur du tronc → 99 features (`src/posture_features.py`).
+3. **Apprentissage** — KNN et SVM RBF comparés par validation croisée `StratifiedGroupKFold(5)` groupée par vidéo,
+   réglage des hyperparamètres, évaluation unique sur 78 images de test issues de 43 vidéos jamais vues
+   (`scripts/train_posture_classifier.py`).
+4. **Reconnaissance** — webcam temps réel via OpenCV (`scripts/webcam_demo.py`) et interface Streamlit en français
+   (`app/posture_app.py`) : image, photo webcam, vidéo ou exemple MPII.
+
+## Livrables
 
 | Livrable | Emplacement |
 |---|---|
-| Rapport académique (Word + PDF, 35 pages) | [`rapport/Rapport_PoseVision.pdf`](rapport/Rapport_PoseVision.pdf) · [`rapport/Rapport_PoseVision.docx`](rapport/Rapport_PoseVision.docx) |
-| Soutenance (PowerPoint + PDF, 16 diapositives, notes incluses) | [`presentation/Soutenance_PoseVision.pdf`](presentation/Soutenance_PoseVision.pdf) · [`presentation/Soutenance_PoseVision.pptx`](presentation/Soutenance_PoseVision.pptx) |
-| Moteur OpenPose BODY_25 + décodage PAF | [`src/engine.py`](src/engine.py) · [`src/body25.py`](src/body25.py) |
-| Analyse de posture et rendu | [`src/angles.py`](src/angles.py) · [`src/drawing.py`](src/drawing.py) |
-| Métriques PCK / OKS / bootstrap | [`src/evaluation.py`](src/evaluation.py) |
-| Application Streamlit en français | [`app/streamlit_app.py`](app/streamlit_app.py) |
-| Traitement par lot JSONL / CSV | [`src/batch.py`](src/batch.py) |
-| Expériences et figures | [`outputs/metrics/`](outputs/metrics/) · [`outputs/figures/`](outputs/figures/) |
-| Tests unitaires (9 tests) | [`tests/test_posevision.py`](tests/test_posevision.py) |
-| Guide de soutenance et questions du jury | [`docs/GUIDE_SOUTENANCE.md`](docs/GUIDE_SOUTENANCE.md) |
-| Archive de livraison | [Release GitHub v1.0.0](https://github.com/Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose/releases/tag/v1.0.0) (poids exclus, voir licences) |
-
-### Aperçu du rapport et de la soutenance
-
-- Le rapport suit neuf chapitres : introduction, état de l'art, fondements, conception et protocole,
-  implémentation, résultats, discussion, architecture IA & Big Data, conclusion, puis références et annexes.
-- La soutenance comporte 16 diapositives et **des notes de présentateur en français** pour chaque slide.
-- Les chapitres 6 et 7 distinguent explicitement ce que les chiffres permettent d'affirmer et ce qu'ils
-  ne permettent pas de conclure.
+| **Rapport Sujet 9 (21 pages, Word + PDF)** | [`rapport/Rapport_Sujet9_Posture.pdf`](rapport/Rapport_Sujet9_Posture.pdf) · [`.docx`](rapport/Rapport_Sujet9_Posture.docx) |
+| **Soutenance Sujet 9 (12 diapositives, notes incluses)** | [`presentation/Soutenance_Sujet9_Posture.pptx`](presentation/Soutenance_Sujet9_Posture.pptx) · [`.pdf`](presentation/Soutenance_Sujet9_Posture.pdf) |
+| Archive complète | [Release GitHub v2.0.0](https://github.com/Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose/releases/tag/v2.0.0) |
+| Application Sujet 9 | [`app/posture_app.py`](app/posture_app.py) |
+| Script webcam | [`scripts/webcam_demo.py`](scripts/webcam_demo.py) · [`src/realtime.py`](src/realtime.py) |
+| Données et métriques | [`data/mpii/manifest.json`](data/mpii/manifest.json) · [`data/mpii/processed/`](data/mpii/processed/) · [`outputs/posture/`](outputs/posture/) |
+| Modèles entraînés | [`models/posture_classifier.json`](models/posture_classifier.json) · `models/posture_svm.joblib` · `models/posture_knn.joblib` |
+| Tests | [`tests/`](tests/) — 16 tests (9 OpenPose + 7 Sujet 9) |
+| Rapport v1 OpenPose BODY_25 (complément) | [`rapport/Rapport_PoseVision.pdf`](rapport/Rapport_PoseVision.pdf) |
+| Guide de soutenance v1 (méthode) | [`docs/GUIDE_SOUTENANCE.md`](docs/GUIDE_SOUTENANCE.md) |
 
 ## Démarrage rapide
 
-Prérequis : Python 3.11 ou plus récent (testé avec Python 3.14 sous Windows 11), environ 500 Mo d'espace
-libre pour le modèle et les dépendances.
+**Python 3.12 est recommandé** (MediaPipe 0.10.21 teste cette version ; Python 3.14 n'est pas supporté par MediaPipe 0.10).
+Les modèles entraînés, les features et les images de démonstration sont déjà dans le dépôt : aucune donnée
+brute supplémentaire n'est nécessaire pour lancer l'application.
 
 ```powershell
-python -m pip install -r requirements.txt
-python scripts/download_models.py          # télécharge et vérifie le modèle BODY_25 (~105 Mo)
-streamlit run app/streamlit_app.py
+py -3.12 -m pip install -r requirements-sujet9.txt
+py -3.12 -m streamlit run app/posture_app.py
 ```
 
-L'application s'ouvre dans le navigateur (par défaut <http://localhost:8501>). Le dossier `data/` livré
-contient déjà les images de démonstration et l'échantillon COCO ; les annotations sont aussi incluses.
-
-> Les poids OpenPose sont soumis à une licence **académique, non commerciale**. Ils ne sont pas
-> versionnés dans le dépôt Git ni inclus dans l'archive de livraison ; le script
-> `download_models.py` les télécharge localement après vérification SHA-256.
-
-### Commandes utiles
+Reconnaissance **webcam temps réel** (fenêtre OpenCV, `q` pour quitter) :
 
 ```powershell
-# Tests unitaires
-python -m unittest discover -s tests -v
-
-# Rejouer toute l'évaluation, l'étude de résolution et la latence
-python scripts/run_experiments.py
-
-# Régénérer les images annotées et la galerie
-python scripts/build_gallery.py
-
-# Régénérer les figures du rapport
-python scripts/make_figures.py
-
-# Reconstruire le rapport et la présentation
-python scripts/build_report.py
-python scripts/build_slides.py
-
-# Traiter un dossier d'images par lot
-python -m src.batch --input data/samples/gallery --output outputs/batch_demo --annotated-dir outputs/examples/batch
+py -3.12 scripts/webcam_demo.py
+py -3.12 scripts/webcam_demo.py --model knn
+py -3.12 scripts/webcam_demo.py --source outputs/videos/demo_posture.mp4
 ```
 
-La génération complète du PDF du rapport est en deux passes (la table des matières est paginée à partir
-du PDF réel) :
+> Sans webcam, `--source` accepte n'importe quelle vidéo. `--no-display` désactive la fenêtre et
+> `--output chemin.mp4` enregistre la vidéo annotée. La webcam de Streamlit permet une photo ; le script
+> OpenCV assure le flux continu et l'affichage des FPS.
+
+## Reproduire les données et l'entraînement
+
+Les **images MPII brutes ne sont pas versionnées** (taille et droits des images) ; elles sont restaurées
+par le script de préparation. Les modèles livrés permettent d'utiliser l'application sans refaire cette étape.
 
 ```powershell
-python scripts/build_report.py
-# convertir rapport/Rapport_PoseVision.docx en PDF (Word ou LibreOffice) vers rapport/Rapport_PoseVision.pdf
-python scripts/resolve_pdf_pages.py --pdf rapport/Rapport_PoseVision.pdf
-python scripts/build_report.py --pages outputs/report_pages.json
-# reconvertir le DOCX final en PDF
+py -3.12 scripts/prepare_mpii_subset.py       # annotations MPI + 450 images via miroir HF
+py -3.12 scripts/extract_posture_features.py  # 33 points MediaPipe + features
+py -3.12 scripts/train_posture_classifier.py  # KNN, SVM, métriques, modèles
+py -3.12 scripts/evaluate_temporal_filter.py  # One Euro sur séquence MPII perturbée
+py -3.12 scripts/make_posture_figures.py      # figures, exemple, vidéo de démonstration
+py -3.12 -m unittest discover -s tests -v     # 16 tests
 ```
 
-## Ce que fait le moteur
+Pour régénérer le rapport et la soutenance Sujet 9 (Word/PowerPoint) : `python scripts/build_report_subject9.py`
+et `python scripts/build_slides_subject9.py`, puis résoudre la pagination du rapport avec
+`scripts/resolve_pdf_pages.py` (voir l'aide du script).
 
-Le projet n'installe pas la bibliothèque C++ OpenPose complète. Il exécute **le modèle Caffe officiel
-BODY_25 avec le module DNN d'OpenCV** et réimplémente en Python le décodage :
+### Source MPII et traçabilité
 
-1. le réseau produit **78 canaux** : 25 cartes de chaleur utiles, 1 canal auxiliaire et 52 canaux PAF
-   (26 membres × 2 composantes) ;
-2. les maxima locaux de chaque carte donnent les points candidats (seuil 0,10 ; jusqu'à 64 par point,
-   raffinement sous-pixellaire 5 × 5) ;
-3. chaque paire de candidats est scorée par la moyenne du produit scalaire entre le champ PAF et la
-   direction du segment, sur dix échantillons ;
-4. un appariement biparti glouton accepte les meilleurs scores (seuil 0,05) sans réutiliser un candidat ;
-5. les composantes connexes d'au moins trois points forment les personnes.
+- **Dataset** : MPII Human Pose Dataset v1.0 — <https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning/software-and-datasets/mpii-human-pose-dataset>
+- **Annotations** : archive officielle MPI `mpii_human_pose_v1_u12_2.zip` et annotations MMPose `mpii_annotations.tar`.
+- **Images** : miroir Hugging Face [`Voxel51/MPII_Human_Pose_Dataset`](https://huggingface.co/datasets/Voxel51/MPII_Human_Pose_Dataset).
+- **Licence** : annotations disponibles pour la recherche, usage commercial interdit (images appartenant à leurs auteurs d'origine).
+- **Sélection** : hachage SHA-256 déterministe ; vidéos sources disjointes entre train et test ; au plus 4 images par vidéo et par classe ; 120 images d'entraînement et 30 de test par classe avant extraction.
 
-**Point technique important.** Dans le fichier Caffe BODY_25 utilisé, l'ordre des canaux PAF ne suit pas
-l'ordre de la liste de rendu officielle. La permutation correcte est codée dans `MODEL_PAF_ORDER`
-(`src/body25.py`) et documentée dans l'annexe A du rapport. L'utiliser directement conduit à des
-squelettes incomplets.
+### Définition des classes
 
-Le modèle BODY_25 comporte 25 points : nez, cou, épaules, coudes, poignets, bassin, hanches, genoux,
-chevilles, yeux, oreilles, orteils et talons. Le fichier `pose_deploy.prototxt` fourni comporte quatre
-étages de raffinement.
+| Classe | Définition |
+|---|---|
+| **Debout** | Activité MPII contenant « standing ». |
+| **Assis** | Activité MPII contenant « sitting ». |
+| **Bras levés** | Hors activités sitting/standing, les deux poignets annotés sont visibles et au-dessus des épaules et du cou (règle géométrique). |
 
-## Interface et indicateurs
+Les étiquettes ne sont pas une vérité clinique : ce sont des définitions opérationnelles, discutées dans le rapport.
+La confusion principale du SVM est **assis / debout** (rappel assis 54,5 %, debout 75,0 %, bras levés 85,7 %) ;
+les bras levés sont mieux séparés. Les features sans repère de sol et les étiquettes d'activité MPII expliquent
+une partie de ces erreurs.
 
-L'application Streamlit comprend quatre onglets :
-
-- **Analyser une image** : image de démonstration ou téléversement, réglage de la résolution et des seuils,
-  image annotée, sélection de la personne, angles articulaires, inclinaisons, table des 25 points,
-  export JSON et image ;
-- **Galerie multi-personnes** : scènes à 2, 3 et 6 composantes ;
-- **Résultats & méthode** : métriques, intervalles de confiance, figures et données détaillées ;
-- **Comprendre OpenPose** : quatre idées clés et légende des couleurs.
-
-Les indicateurs de posture sont des **heuristiques de lecture** (tronc : 10°/20° ; épaules : 5°/12° ;
-décalage épaules-hanches : 15 %/35 %). Ils ne sont ni cliniquement validés ni destinés à un diagnostic.
-La confiance affichée est un score interne non calibré ; elle sert à trier les cas, pas à décider seule.
-
-## Protocole d'évaluation
-
-- **Données** : COCO val2017, annotation `person_keypoints_val2017.json`, exactement une annotation
-  personne non-`crowd` par image, au moins 12 points annotés, petite dimension ≥ 480 px.
-- **Échantillon** : 24 images, huit par strate de surface relative de la boîte : grande (≥ 30 %),
-  moyenne (12–30 %), petite (4–12 %). Sélection par hachage SHA-256, sans choix d'après le résultat.
-- **Vérité terrain** : les 17 points COCO ; les points BODY_25 propres au bassin et aux pieds ne sont pas
-  évalués quantitativement.
-- **Appariement** : pour chaque image, la prédiction retenue est celle de meilleur OKS avec l'unique
-  personne annotée. Le protocole ne mesure donc pas les faux positifs.
-- **Métriques** : PCK @ 0,05 / 0,10 / 0,20 (distance ≤ α × diagonale de la boîte, point manquant = échec) ;
-  OKS avec les sigmas COCO ; taux d'images avec OKS ≥ 0,50 ; taux de présence ; erreur normalisée.
-- **Incertitude** : bootstrap percentile au niveau image, 5 000 tirages, IC 95 %.
-
-Le modèle ayant été entraîné sur COCO (entre autres), il s'agit d'une évaluation **dans le domaine
-d'entraînement**. Avec 24 images, les intervalles sont larges et les comparaisons entre strates restent
-des observations, pas des effets causaux.
-
-### Où le modèle se trompe
-
-| Point clé | PCK @ 0,10 | Lecture |
-|---|---:|---|
-| Œil gauche | 100,0 % | parmi les plus fiables |
-| Épaule gauche / droite | 91,7 % | bon ancrage du haut du corps |
-| Hanches gauche / droite | 66,7 % | souvent ambiguës ou occultées |
-| Genou gauche | 63,2 % | sensible à l'échelle et au groupement |
-| Cheville gauche | 58,8 % | point le plus fragile de l'échantillon |
-
-Les échecs qualitatifs sont documentés dans le rapport : contre-jour extrême (aucune détection), personne
-presque entièrement masquée par un drap, fragments de spectateurs sur une image de baseball, faux positifs
-sur une vitrine. Voir `outputs/figures/qualitatif_4.png` et `outputs/figures/pck_par_point.png`.
-
-## Structure du dépôt
+## Ce que contient le dépôt
 
 ```text
-Projet/
-├── README.md                       ce fichier
-├── project_config.json             titre, auteurs, enseignant, établissement (à personnaliser)
-├── requirements.txt
-├── LICENSE                         licence MIT du code original
-├── THIRD_PARTY_NOTICES.md          licences OpenPose / COCO / OpenCV
-├── src/                            moteur, topologie, angles, dessin, évaluation, lot
-├── app/streamlit_app.py            interface interactive
-├── scripts/                        préparation des données, expériences, figures, documents
-├── tests/test_posevision.py        9 tests unitaires
-├── data/                           images de démonstration, échantillon COCO, manifestes
-├── models/                         README + téléchargement du modèle (poids non versionnés)
-├── outputs/
-│   ├── metrics/                    métriques JSON/CSV et résultats de résolution / latence
-│   ├── figures/                    figures du rapport et de la soutenance
-│   ├── examples/                   images annotées et galerie
-│   └── batch_demo.*                exemple de traitement par lot
-├── rapport/                        Rapport_PoseVision.docx et .pdf
-├── presentation/                   Soutenance_PoseVision.pptx et .pdf
-└── docs/                           licence OpenPose, sources de référence
+src/
+  pose_mediapipe.py        MediaPipe Pose 33 points 3D (CPU) + dessin
+  posture_features.py      normalisation bassin/tronc, 99 features, indicateurs
+  temporal_filter.py       One Euro, FeatureSmoother, vote majoritaire
+  posture_model.py         chargement des classifieurs KNN/SVM
+  realtime.py              session vidéo/webcam complète
+  engine.py, batch.py...   moteur OpenPose BODY_25 de la version 1 (conservé)
+app/
+  posture_app.py           interface Streamlit du Sujet 9 (4 onglets)
+  streamlit_app.py         démonstrateur OpenPose BODY_25 (version 1)
+scripts/
+  prepare_mpii_subset.py   téléchargement MPII + sélection 450 images
+  extract_posture_features.py
+  train_posture_classifier.py
+  evaluate_temporal_filter.py
+  make_posture_figures.py
+  webcam_demo.py
+  build_report_subject9.py, build_slides_subject9.py
+data/mpii/
+  manifest.json            sélection, sources, compteurs, classes
+  examples/ + examples.csv 9 images de démonstration (3 par classe)
+  processed/               landmarks_33.csv (413 poses) + features.csv (99 features)
+models/
+  posture_classifier.json  métadonnées, mapping classes et scores
+  posture_svm.joblib, posture_knn.joblib, posture_baseline.joblib
+outputs/posture/           métriques, matrices, PCA, lissage, démo vidéo
+outputs/examples/          exemple posture Bras levés, images OpenPose v1
+outputs/videos/            demo_posture.mp4
+rapport/                   Rapport_Sujet9_Posture.* + Rapport_PoseVision.* (v1)
+presentation/              Soutenance_Sujet9_Posture.* + Soutenance_PoseVision.* (v1)
+tests/                     16 tests unitaires
 ```
 
-L'archive `dist/PoseVision_Projet_OpenPose.zip` est générée localement par
-`python scripts/package_delivery.py` ; elle est publiée dans les Releases GitHub et n'est pas suivie par Git.
+## Modèle, reproductibilité et limites
 
-## Personnaliser la page de garde
+- **Pipeline** : `StandardScaler → PCA(95 %) → KNN/SVM RBF`. La PCA et le scaler sont ajustés dans chaque pli ;
+  le test n'est jamais utilisé pour le réglage.
+- **Validation** : `StratifiedGroupKFold(5)` avec les vidéos comme groupes ; test final de 78 images issues
+  de 43 vidéos jamais vues.
+- **Seeds** : `random_state=42` ; sélection des images par SHA-256.
+- **Lissage** : One Euro (`f_min = 1,0 Hz`, `β = 0,35`) sur les 99 coordonnées + vote majoritaire sur 7 prédictions.
+  L'évaluation temporelle utilise une séquence MPII perturbée synthétiquement (translation, rotation, échelle, bruit) ;
+  elle démontre le filtre mais ne remplace pas une évaluation sur vidéos réelles annotées.
+- **Limites** : 78 images de test, étiquettes issues d'activités MPII, classe « bras levés » par règle géométrique,
+  confusion assis/debout, pas de repère de sol, performance non mesurée sur webcam réelle, biais démographiques non mesurés.
+- **Éthique** : reconnaissance de posture = donnée biométrique au sens large. Consentement, information, minimisation,
+  durée de conservation limitée et revue humaine. Jamais un diagnostic médical.
 
-Les noms, l'enseignant et l'e-mail sont des espaces réservés dans [`project_config.json`](project_config.json).
-Modifiez ce fichier, puis relancez :
+## Place d'OpenPose et de MediaPipe
 
-```powershell
-python scripts/build_report.py
-python scripts/build_slides.py
-```
+- **OpenPose BODY_25 (version 1)** : moteur bottom-up, 25 points, décodage PAF, évaluation PCK/OKS, rapport de 35 pages
+  et interface `app/streamlit_app.py`. Il reste dans le dépôt comme référence méthodologique et baseline.
+- **MediaPipe Pose (version 2, Sujet 9)** : moteur d'extraction des 33 points 3D utilisé pour les features du classifieur.
+  Les poids OpenPose sont exclus du dépôt et téléchargés par `scripts/download_models.py` (licence académique non commerciale).
 
-La pagination du rapport peut être rafraîchie avec les deux passes décrites plus haut si le volume de
-texte change. La soutenance et le rapport reprennent automatiquement les champs du fichier de configuration.
+## Licences
 
-## Limites et éthique
-
-- **Techniques** : occultations, contre-jour, petites personnes, ambiguïtés de groupement, absence de
-  suivi temporel, pas de profondeur ni de 3D, optimalité non garantie de l'appariement glouton.
-- **Données** : 24 images, équilibre démographique non mesuré, évaluation dans le domaine COCO.
-- **Usage** : outil d'aide à la lecture, jamais diagnostic médical. Toute captation réelle exige information,
-  consentement, minimisation, durée de rétention limitée et contrôle d'accès (RGPD, NIST AI RMF).
-- Le prototype traite les images localement et n'appelle aucun service distant. Ne téléversez pas de
-  données personnelles sensibles dans l'interface de démonstration.
-
-## Licence et attribution
-
-- Le code original de PoseVision est sous licence **MIT** (`LICENSE`).
-- Le modèle et le logiciel **OpenPose** sont soumis à la licence académique non commerciale de Carnegie
-  Mellon University (`docs/LICENSE_OpenPose.txt`) ; les poids ne sont pas inclus dans l'archive de livraison.
-- Les images et annotations **COCO 2017** sont créditées dans les manifestes et `data/README.md` ; les
-  images restent soumises à leur licence Flickr d'origine.
-- L'image de référence OpenCV provient de `opencv_extra`.
-
-Voir [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) pour le détail.
+- Code original PoseVision : **MIT** (`LICENSE`).
+- **MediaPipe** : Apache 2.0 ; les modèles Pose associés sont distribués par Google AI Edge (voir leur fiche de licence).
+- **MPII Human Pose** : annotations pour la recherche, usage commercial interdit ; images © leurs auteurs respectifs.
+- **OpenPose BODY_25** : licence académique non commerciale de Carnegie Mellon University (`docs/LICENSE_OpenPose.txt`).
+- Détail dans [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) et [`data/README.md`](data/README.md).
 
 ## Références principales
 
-1. Cao, Z., Simon, T., Wei, S.-E. et Sheikh, Y. (2017). *Realtime Multi-Person 2D Pose Estimation using
-   Part Affinity Fields*. CVPR. DOI : 10.1109/CVPR.2017.143.
-2. Cao, Z., Hidalgo, G., Simon, T., Wei, S.-E. et Sheikh, Y. (2021). *OpenPose: Realtime Multi-Person
-   2D Pose Estimation Using Part Affinity Fields*. IEEE TPAMI, 43(1), 172–186.
-3. Lin, T.-Y. et al. (2014). *Microsoft COCO: Common Objects in Context*. ECCV.
-4. La bibliographie complète (23 références) est dans le rapport, chapitre « Références bibliographiques ».
+1. Andriluka, M., Pishchulin, L., Gehler, P. et Schiele, B. (2014). *2D Human Pose Estimation: New Benchmark and State of the Art Analysis*. CVPR.
+2. Bazarevsky, V. et al. (2020). *BlazePose: On-device Real-time Body Pose Tracking*. arXiv:2006.10204.
+3. Lugaresi, C. et al. (2019). *MediaPipe: A Framework for Building Perception Pipelines*. arXiv:1906.08172.
+4. Cao, Z. et al. (2021). *OpenPose: Realtime Multi-Person 2D Pose Estimation Using Part Affinity Fields*. IEEE TPAMI.
+5. Casiez, G., Roussel, N. et Vogel, D. (2012). *1€ Filter: A Simple Speed-based Low-pass Filter for Noisy Input in Interactive Systems*. CHI.
+
+La bibliographie complète (10 références) figure dans le rapport Sujet 9.
 
 ---
 
-**PoseVision** · Projet académique non commercial · EMSI · Filière IA & Big Data · 2026–2027
+**PoseVision Posture** · Sujet 9 · MediaPipe Pose 33 points 3D · KNN / SVM · MPII · webcam temps réel · EMSI 2026–2027

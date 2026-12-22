@@ -1,0 +1,209 @@
+{
+  "subject": "Sujet 9 — reconnaissance de posture avec MediaPipe Pose, KNN et SVM",
+  "feature_version": "mp33-world-hip-torso-v1",
+  "n_features": 99,
+  "classes": [
+    "debout",
+    "assis",
+    "bras_leves"
+  ],
+  "class_labels": {
+    "debout": "Debout",
+    "assis": "Assis",
+    "bras_leves": "Bras levés"
+  },
+  "train": {
+    "n": 335,
+    "videos": 146,
+    "par_classe": {
+      "assis": 113,
+      "debout": 112,
+      "bras_leves": 110
+    }
+  },
+  "test": {
+    "n": 78,
+    "videos": 43,
+    "par_classe": {
+      "bras_leves": 28,
+      "debout": 28,
+      "assis": 22
+    }
+  },
+  "cross_validation": "StratifiedGroupKFold(5) — groupes = vidéos sources, métrique = F1 macro",
+  "held_out": "90 images MPII, 48 vidéos distinctes du train",
+  "best_model": "svm",
+  "metrics": {
+    "knn": {
+      "accuracy": 0.6667,
+      "accuracy_ic95": [
+        0.5641,
+        0.7692
+      ],
+      "balanced_accuracy": 0.658,
+      "macro_f1": 0.6625,
+      "n_test": 78,
+      "confusion_matrix": [
+        [
+          21,
+          7,
+          0
+        ],
+        [
+          8,
+          12,
+          2
+        ],
+        [
+          6,
+          3,
+          19
+        ]
+      ],
+      "labels": [
+        "debout",
+        "assis",
+        "bras_leves"
+      ],
+      "par_classe": {
+        "debout": {
+          "precision": 0.6,
+          "rappel": 0.75,
+          "f1": 0.6667,
+          "support": 28
+        },
+        "assis": {
+          "precision": 0.5455,
+          "rappel": 0.5455,
+          "f1": 0.5455,
+          "support": 22
+        },
+        "bras_leves": {
+          "precision": 0.9048,
+          "rappel": 0.6786,
+          "f1": 0.7755,
+          "support": 28
+        }
+      },
+      "name": "KNN",
+      "best_params": {
+        "metric": "euclidean",
+        "n_neighbors": 9,
+        "weights": "distance"
+      },
+      "cv_macro_f1": 0.6424,
+      "n_components_pca": 12
+    },
+    "svm": {
+      "accuracy": 0.7308,
+      "accuracy_ic95": [
+        0.6282,
+        0.8205
+      ],
+      "balanced_accuracy": 0.7175,
+      "macro_f1": 0.7183,
+      "n_test": 78,
+      "confusion_matrix": [
+        [
+          21,
+          7,
+          0
+        ],
+        [
+          7,
+          12,
+          3
+        ],
+        [
+          1,
+          3,
+          24
+        ]
+      ],
+      "labels": [
+        "debout",
+        "assis",
+        "bras_leves"
+      ],
+      "par_classe": {
+        "debout": {
+          "precision": 0.7241,
+          "rappel": 0.75,
+          "f1": 0.7368,
+          "support": 28
+        },
+        "assis": {
+          "precision": 0.5455,
+          "rappel": 0.5455,
+          "f1": 0.5455,
+          "support": 22
+        },
+        "bras_leves": {
+          "precision": 0.8889,
+          "rappel": 0.8571,
+          "f1": 0.8727,
+          "support": 28
+        }
+      },
+      "name": "SVM",
+      "best_params": {
+        "C": 10.0,
+        "gamma": 0.001
+      },
+      "cv_macro_f1": 0.6816,
+      "n_components_pca": 12
+    },
+    "baseline": {
+      "accuracy": 0.2821,
+      "accuracy_ic95": [
+        0.1795,
+        0.3846
+      ],
+      "balanced_accuracy": 0.3333,
+      "macro_f1": 0.1467,
+      "n_test": 78,
+      "confusion_matrix": [
+        [
+          0,
+          28,
+          0
+        ],
+        [
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          28,
+          0
+        ]
+      ],
+      "labels": [
+        "debout",
+        "assis",
+        "bras_leves"
+      ],
+      "par_classe": {
+        "debout": {
+          "precision": 0.0,
+          "rappel": 0.0,
+          "f1": 0.0,
+          "support": 28
+        },
+        "assis": {
+          "precision": 0.2821,
+          "rappel": 1.0,
+          "f1": 0.44,
+          "support": 22
+        },
+        "bras_leves": {
+          "precision": 0.0,
+          "rappel": 0.0,
+          "f1": 0.0,
+          "support": 28
+        }
+      }
+    }
+  }
+}

@@ -77,7 +77,35 @@ def main() -> None:
         path = ROOT / "outputs" / "figures" / name
         require(path.exists() and path.stat().st_size > 5000, f"figure : {name}")
 
-    archive = ROOT / "dist" / "PoseVision_Projet_OpenPose.zip"
+    # --- Sujet 9 (version 2) ---
+    report9 = ROOT / "rapport" / "Rapport_Sujet9_Posture.pdf"
+    deck9 = ROOT / "presentation" / "Soutenance_Sujet9_Posture.pdf"
+    pptx9 = ROOT / "presentation" / "Soutenance_Sujet9_Posture.pptx"
+    for path in (report9, deck9, pptx9):
+        require(path.exists() and path.stat().st_size > 1000, f"présent (Sujet 9) : {path.relative_to(ROOT)}")
+    doc9 = pymupdf.open(report9)
+    require(len(doc9) == 21, f"rapport Sujet 9 : {len(doc9)} pages (21 attendues)")
+    text9 = "\n".join(p.get_text("text") for p in doc9)
+    for needle in ("73,1 %", "71,8 %", "MediaPipe Pose", "StratifiedGroupKFold", "One Euro", "MPII Human Pose", "33 points"):
+        require(needle in text9, f"rapport Sujet 9 contient « {needle} »")
+    require("—" not in "\n".join(doc9[2].get_text("text").splitlines()[-3:]), "table des matières Sujet 9 résolue")
+    doc9.close()
+    deck9_pdf = pymupdf.open(deck9)
+    require(len(deck9_pdf) == 12, f"soutenance Sujet 9 : {len(deck9_pdf)} diapositives (12 attendues)")
+    deck9_pdf.close()
+    prs9 = Presentation(str(pptx9))
+    require(len(prs9.slides) == 12, "PowerPoint Sujet 9 : 12 diapositives")
+    require(all(s.notes_slide.notes_text_frame.text.strip() for s in prs9.slides), "PowerPoint Sujet 9 : notes présentes")
+    metrics9 = json.loads((ROOT / "outputs" / "posture" / "metrics.json").read_text(encoding="utf-8"))["metrics"]
+    require(abs(metrics9["svm"]["accuracy"] - 0.7308) < 1e-4, f"Sujet 9 accuracy SVM = {metrics9['svm']['accuracy']}")
+    require(abs(metrics9["knn"]["accuracy"] - 0.6667) < 1e-4, f"Sujet 9 accuracy KNN = {metrics9['knn']['accuracy']}")
+    extraction9 = json.loads((ROOT / "outputs" / "posture" / "extraction_summary.json").read_text(encoding="utf-8"))
+    require(extraction9["detected"] == 413, "Sujet 9 : 413 poses MediaPipe")
+    for name in ("dataset_examples.png", "temporal_filter.png", "model_comparison.png", "confusion_matrices.png", "feature_pca.png"):
+        path = ROOT / "outputs" / "posture" / name
+        require(path.exists() and path.stat().st_size > 5000, f"figure Sujet 9 : {name}")
+
+    archive = ROOT / "dist" / "PoseVision_Sujet9_Posture_v2.zip"
     if archive.exists():
         with zipfile.ZipFile(archive) as zf:
             names = zf.namelist()
@@ -90,6 +118,11 @@ def main() -> None:
                 "archive : fichiers temporaires exclus")
         require(any(n.endswith("01_demo_openpose.ipynb") for n in names), "archive : notebook présent")
         require(any(n.endswith("tests/test_posevision.py") for n in names), "archive : tests unitaires présents")
+        require(any(n.endswith("tests/test_subject9.py") for n in names), "archive : tests Sujet 9 présents")
+        require(any(n.endswith("Rapport_Sujet9_Posture.pdf") for n in names), "archive : rapport Sujet 9 présent")
+        require(any(n.endswith("Soutenance_Sujet9_Posture.pptx") for n in names), "archive : soutenance Sujet 9 présente")
+        require(not any("/data/mpii/images/" in n or "/data/mpii/official/" in n for n in names),
+                "archive : images MPII brutes exclues")
     print("\nValidation terminée avec succès.")
 
 

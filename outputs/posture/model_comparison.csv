@@ -1,0 +1,4 @@
+﻿modele,cv_macro_f1,test_accuracy,test_balanced_accuracy,test_macro_f1,n_test,n_components_pca,parametres
+KNN,0.6424,0.6667,0.658,0.6625,78,12.0,"{""metric"": ""euclidean"", ""n_neighbors"": 9, ""weights"": ""distance""}"
+SVM,0.6816,0.7308,0.7175,0.7183,78,12.0,"{""C"": 10.0, ""gamma"": 0.001}"
+Baseline majoritaire,,0.2821,0.3333,0.1467,78,,classe majoritaire

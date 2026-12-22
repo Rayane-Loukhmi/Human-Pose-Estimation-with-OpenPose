@@ -10,6 +10,15 @@ venv/
 data/annotations_trainval2017.zip
 data/annotations/instances_val2017.json
 data/samples/gallery_candidates/
+data/mpii/images/
+data/mpii/official/
+data/mpii/mpii_annotations.tar
+data/mpii/mpii_train.json
+data/mpii/mpii_val.json
+data/mpii/mpii_test.json
+data/mpii/mpii_trainval.json
+data/mpii/mpii_gt_val.mat
+data/mpii/mpii_human_pose_v1_u12_2.zip
 outputs/examples/contact_*.jpg
 outputs/examples/test_*.jpg
 outputs/report_pages_check.json

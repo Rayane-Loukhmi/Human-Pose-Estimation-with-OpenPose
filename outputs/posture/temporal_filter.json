@@ -1,0 +1,37 @@
+{
+  "sequence": {
+    "base_image": "012642623.jpg",
+    "class": "debout",
+    "frames": 60,
+    "synthetic_perturbations": "translation ±2,5 px, rotation ±1,4°, échelle ±1,2 %, bruit σ=2,4, luminosité ±5",
+    "fps": 20
+  },
+  "jitter": {
+    "raw_mean": 0.09579,
+    "raw_median": 0.06548,
+    "filtered_mean": 0.02252,
+    "filtered_median": 0.01589,
+    "reduction_pct": 76.5
+  },
+  "stability": {
+    "raw_class_counts": {
+      "assis": 1,
+      "debout": 59
+    },
+    "smooth_class_counts": {
+      "debout": 60
+    },
+    "majority_class_counts": {
+      "debout": 60
+    },
+    "raw_switches": 2,
+    "smooth_switches": 0,
+    "majority_switches": 0
+  },
+  "params": {
+    "min_cutoff": 1.0,
+    "beta": 0.35,
+    "d_cutoff": 1.0,
+    "majority_window": 7
+  }
+}

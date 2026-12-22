@@ -4,6 +4,28 @@ PoseVision est un projet académique non commercial. Le code original de ce dép
 est distribué sous licence MIT (voir `LICENSE`). Deux composants tiers ont des
 conditions distinctes.
 
+## 0. Version 2 — Sujet 9 : MediaPipe Pose et MPII Human Pose
+
+- **MediaPipe Pose (BlazePose)** : framework et modèles de Google AI Edge.
+  MediaPipe est distribué sous licence Apache 2.0 ; les modèles pré-entraînés
+  Pose sont fournis par Google AI Edge et restent soumis à leurs conditions
+  d'utilisation (voir <https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker>).
+  Le projet exécute le modèle localement sur CPU, sans service distant.
+- **MPII Human Pose Dataset v1.0** : Andriluka, Pishchulin, Gehler et Schiele
+  (CVPR 2014), Max Planck Institute for Informatics. Les annotations sont
+  librement disponibles pour la recherche ; **l'usage commercial est interdit**
+  car les images appartiennent à leurs auteurs d'origine (vidéos YouTube).
+  Page officielle :
+  <https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning/software-and-datasets/mpii-human-pose-dataset>.
+- **Images MPII** : issues du miroir Hugging Face
+  <https://huggingface.co/datasets/Voxel51/MPII_Human_Pose_Dataset>, utilisé
+  uniquement pour télécharger localement le sous-ensemble sélectionné. Les
+  images brutes sont exclues du dépôt Git ; 9 images d'exemple et 3 images de
+  la vidéo de démonstration sont conservées à des fins académiques avec leur
+  traçabilité dans `data/mpii/manifest.json` et `data/mpii/examples.csv`.
+- **Dépendances logicielles** : MediaPipe, OpenCV, scikit-learn, pandas,
+  NumPy, Streamlit et leurs dépendances conservent leurs licences respectives.
+
 ## 1. Modèle et logiciel OpenPose
 
 - **Auteurs** : Carnegie Mellon University — Perceptual Computing Lab.

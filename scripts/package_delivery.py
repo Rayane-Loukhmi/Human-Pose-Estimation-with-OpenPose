@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-ARCHIVE = DIST / "PoseVision_Projet_OpenPose.zip"
+ARCHIVE = DIST / "PoseVision_Sujet9_Posture_v2.zip"
 
 
 def sha256(path: Path) -> str:
@@ -27,6 +27,14 @@ def wanted(path: Path) -> bool:
     if rel.startswith("dist/"):
         return False
     if rel in {"models/pose_iter_584000.caffemodel", "models/pose_deploy.prototxt"}:
+        return False
+    if rel.startswith("data/mpii/images/") or rel.startswith("data/mpii/official/"):
+        return False
+    if rel in {
+        "data/mpii/mpii_annotations.tar", "data/mpii/mpii_train.json", "data/mpii/mpii_val.json",
+        "data/mpii/mpii_test.json", "data/mpii/mpii_trainval.json", "data/mpii/mpii_gt_val.mat",
+        "data/mpii/mpii_human_pose_v1_u12_2.zip",
+    }:
         return False
     if rel in {"data/annotations_trainval2017.zip", "data/annotations/instances_val2017.json"}:
         return False
@@ -60,7 +68,7 @@ def main() -> None:
         lines.append(f"{sha256(path)}  {path.relative_to(ROOT).as_posix()}")
     (DIST / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     manifest = {
-        "projet": "PoseVision — OpenPose BODY_25",
+        "projet": "PoseVision Posture — Sujet 9 (MediaPipe 33 points, KNN/SVM, MPII, webcam)",
         "date": "2026-12-22",
         "archive": ARCHIVE.name,
         "archive_sha256": sha256(ARCHIVE),
@@ -68,6 +76,7 @@ def main() -> None:
         "fichiers_inclus": len(files),
         "exclusions": [
             "poids et prototxt OpenPose (licence académique, à télécharger localement)",
+            "images MPII brutes et annotations sources téléchargées (restaurables via scripts/prepare_mpii_subset.py)",
             "archive zip des annotations et annotations instances non utilisées",
             "candidats de galerie et planches de contact",
         ],

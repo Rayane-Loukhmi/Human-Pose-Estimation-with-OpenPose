@@ -1,0 +1,10 @@
+image,label,activity,confidence
+018077595.jpg,debout,"standing, miscellaneous",0.8011628957025894
+083226289.jpg,debout,"standing, talking in person",0.8008151343062266
+033300191.jpg,debout,"drawing, writing, painting, standing",0.6998713110737148
+027598303.jpg,assis,"chess game, sitting",0.9094308338999596
+079624361.jpg,assis,sitting quietly,0.865479528829963
+046394654.jpg,assis,"chess game, sitting",0.8090710922211973
+054802150.jpg,bras_leves,bowling,0.9707744705990936
+051685853.jpg,bras_leves,golf,0.9667087589173732
+034259877.jpg,bras_leves,airline flight attendant,0.9594950440936194

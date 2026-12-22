@@ -1,0 +1,19 @@
+# PoseVision Posture — Sujet 9 — Python 3.10 à 3.12 (testé avec 3.12.9 sous Windows 11)
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-python==4.11.0.86
+scikit-learn==1.6.1
+pandas==2.2.3
+matplotlib==3.10.8
+Pillow==11.3.0
+joblib==1.4.2
+scipy==1.15.3
+streamlit==1.42.0
+pyarrow==18.1.0
+huggingface_hub==0.36.0
+requests>=2.32
+# Pour reconstruire le rapport et la soutenance (Python 3.14 ou 3.12) :
+python-docx>=1.1
+python-pptx>=1.0
+pypdf>=5.0
+PyMuPDF>=1.24

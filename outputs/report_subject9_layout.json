@@ -1,0 +1,246 @@
+{
+  "title": "PoseVision Posture — de la pose MediaPipe 3D à la reconnaissance de posture",
+  "headings": [
+    {
+      "level": 1,
+      "text": "1. Introduction et conformité au sujet 9"
+    },
+    {
+      "level": 2,
+      "text": "1.1 Objectif et problème"
+    },
+    {
+      "level": 2,
+      "text": "1.2 Les quatre phases imposées et leur réalisation"
+    },
+    {
+      "level": 2,
+      "text": "1.3 Ce qui change par rapport à la version OpenPose"
+    },
+    {
+      "level": 2,
+      "text": "1.4 Contributions et périmètre"
+    },
+    {
+      "level": 1,
+      "text": "2. Données MPII et préparation"
+    },
+    {
+      "level": 2,
+      "text": "2.1 Source, licence et traçabilité"
+    },
+    {
+      "level": 2,
+      "text": "2.2 Définition des trois classes"
+    },
+    {
+      "level": 2,
+      "text": "2.3 Échantillonnage et séparation par vidéos"
+    },
+    {
+      "level": 2,
+      "text": "2.4 Ce que le prétraitement ne corrige pas"
+    },
+    {
+      "level": 1,
+      "text": "3. Prétraitement et lissage temporel"
+    },
+    {
+      "level": 2,
+      "text": "3.1 Normalisation de la résolution"
+    },
+    {
+      "level": 2,
+      "text": "3.2 Filtre One Euro"
+    },
+    {
+      "level": 2,
+      "text": "3.3 Vote majoritaire glissant"
+    },
+    {
+      "level": 2,
+      "text": "3.4 Évaluation sur une séquence MPII perturbée"
+    },
+    {
+      "level": 1,
+      "text": "4. Extraction des caractéristiques 3D avec MediaPipe Pose"
+    },
+    {
+      "level": 2,
+      "text": "4.1 Pourquoi MediaPipe Pose"
+    },
+    {
+      "level": 2,
+      "text": "4.2 Deux espaces de coordonnées pour 33 points"
+    },
+    {
+      "level": 2,
+      "text": "4.3 Normalisation géométrique et features"
+    },
+    {
+      "level": 2,
+      "text": "4.4 Résultats d'extraction"
+    },
+    {
+      "level": 1,
+      "text": "5. Apprentissage supervisé : KNN et SVM"
+    },
+    {
+      "level": 2,
+      "text": "5.1 Pipeline et prévention des fuites"
+    },
+    {
+      "level": 2,
+      "text": "5.2 KNN et SVM : principes et réglages"
+    },
+    {
+      "level": 2,
+      "text": "5.3 Résultats sur le test tenu à l'écart"
+    },
+    {
+      "level": 2,
+      "text": "5.4 Analyse des erreurs"
+    },
+    {
+      "level": 2,
+      "text": "5.5 Biais, calibration et limites de l'apprentissage"
+    },
+    {
+      "level": 1,
+      "text": "6. Reconnaissance en temps réel"
+    },
+    {
+      "level": 2,
+      "text": "6.1 Architecture de la session"
+    },
+    {
+      "level": 2,
+      "text": "6.2 Application Streamlit"
+    },
+    {
+      "level": 2,
+      "text": "6.3 Test sur la vidéo de démonstration"
+    },
+    {
+      "level": 1,
+      "text": "7. Discussion, éthique et limites"
+    },
+    {
+      "level": 2,
+      "text": "7.1 Ce que le système sait faire"
+    },
+    {
+      "level": 2,
+      "text": "7.2 Pourquoi « assis » et « debout » sont difficiles"
+    },
+    {
+      "level": 2,
+      "text": "7.3 Qualité des données et évaluation"
+    },
+    {
+      "level": 2,
+      "text": "7.4 Éthique, vie privée et équité"
+    },
+    {
+      "level": 2,
+      "text": "7.5 Place d'OpenPose et de MediaPipe"
+    },
+    {
+      "level": 1,
+      "text": "8. Conclusion et perspectives"
+    },
+    {
+      "level": 1,
+      "text": "Références bibliographiques"
+    },
+    {
+      "level": 1,
+      "text": "Annexes"
+    },
+    {
+      "level": 2,
+      "text": "A. Les 33 points MediaPipe Pose"
+    },
+    {
+      "level": 2,
+      "text": "B. Commandes de reproduction (Python 3.12)"
+    },
+    {
+      "level": 2,
+      "text": "C. Hyperparamètres, protocole et résultats détaillés"
+    }
+  ],
+  "figures": [
+    {
+      "number": 1,
+      "caption": "Exemples MPII des trois classes après extraction MediaPipe. Le libellé est la classe de référence, pas la prédiction du classifieur."
+    },
+    {
+      "number": 2,
+      "caption": "Sautillage des 33 points entre trames consécutives, avant et après filtrage One Euro."
+    },
+    {
+      "number": 3,
+      "caption": "Exemple de sortie : 33 points MediaPipe et posture « Bras levés » prédite par le SVM avec une confiance de 97 %."
+    },
+    {
+      "number": 4,
+      "caption": "Comparaison de l'accuracy, du balanced accuracy et du F1 macro sur le test."
+    },
+    {
+      "number": 5,
+      "caption": "Matrices de confusion KNN et SVM sur le test. Chaque cellule donne l'effectif et le pourcentage ligne."
+    },
+    {
+      "number": 6,
+      "caption": "Projection PCA des configurations géométriques : les bras levés se séparent visuellement mieux que le couple debout/assis."
+    }
+  ],
+  "tables": [
+    {
+      "number": 1,
+      "caption": "Correspondance entre les phases du sujet 9 et les réalisations du projet."
+    },
+    {
+      "number": 2,
+      "caption": "Composition du sous-ensemble MPII sélectionné."
+    },
+    {
+      "number": 3,
+      "caption": "Détection MediaPipe Pose par split et par classe."
+    },
+    {
+      "number": 4,
+      "caption": "Effet du filtre One Euro sur une séquence MPII perturbée (60 trames)."
+    },
+    {
+      "number": 5,
+      "caption": "Meilleurs hyperparamètres et dimensions après validation croisée groupée."
+    },
+    {
+      "number": 6,
+      "caption": "Résultats des modèles sur les 78 images de test (43 vidéos jamais vues)."
+    },
+    {
+      "number": 7,
+      "caption": "Métriques par classe du SVM sur le test."
+    },
+    {
+      "number": 8,
+      "caption": "Prédictions sur la vidéo de démonstration (72 trames, 3 postures sources)."
+    },
+    {
+      "number": 9,
+      "caption": "Liste des 33 points MediaPipe Pose utilisés dans les features."
+    },
+    {
+      "number": 10,
+      "caption": "Synthèse complète des modèles évalués."
+    }
+  ],
+  "counts": {
+    "headings": 42,
+    "figures": 6,
+    "tables": 10
+  }
+}

@@ -56,6 +56,8 @@ def main() -> None:
     parser.add_argument("--pdf", default=str(ROOT / "rapport" / "Rapport_PoseVision.pdf"))
     parser.add_argument("--layout", default=str(ROOT / "outputs" / "report_layout.json"))
     parser.add_argument("--output", default=str(ROOT / "outputs" / "report_pages.json"))
+    parser.add_argument("--body-marker", default="comment transformer une image ordinaire",
+                        help="Texte distinctive de la première page du corps du rapport.")
     args = parser.parse_args()
     layout = json.loads(Path(args.layout).read_text(encoding="utf-8"))
     doc = pymupdf.open(args.pdf)
@@ -66,8 +68,9 @@ def main() -> None:
     ]
 
     body_start = 0
+    marker = norm(args.body_marker)
     for idx, text in enumerate(page_texts):
-        if "comment transformer une image ordinaire" in text:
+        if marker in text:
             body_start = idx
             break
     pages: dict[str, int] = {}
