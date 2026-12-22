@@ -1,0 +1,12 @@
+{
+  "repetitions": 18,
+  "resolution": 368,
+  "forward_ms_moyenne": 452.45,
+  "forward_ms_mediane": 454.64,
+  "forward_ms_ecart_type": 46.74,
+  "forward_ms_p95": 516.62,
+  "total_ms_moyenne": 463.93,
+  "total_ms_mediane": 466.81,
+  "total_ms_p95": 529.47,
+  "images_par_seconde": 2.14
+}

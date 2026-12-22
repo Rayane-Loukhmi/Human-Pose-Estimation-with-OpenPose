@@ -1,0 +1,4 @@
+﻿image,largeur,hauteur,personnes_detectees,points_personne_principale,confiance_moyenne,inclinaison_tronc_deg,latence_ms
+000000402720.jpg,612,612,3,13,0.7385,12.7,765.52
+000000512929.jpg,612,612,2,15,0.6127,1.3,455.45
+000000548339.jpg,640,576,6,25,0.6832,22.5,578.84

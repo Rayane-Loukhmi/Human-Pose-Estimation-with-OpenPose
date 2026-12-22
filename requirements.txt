@@ -1,0 +1,13 @@
+# PoseVision — dépendances Python (testées avec Python 3.14, Windows 11)
+numpy>=2.0
+opencv-python>=4.10
+pandas>=2.2
+matplotlib>=3.9
+Pillow>=10.4
+streamlit>=1.40
+requests>=2.32
+python-docx>=1.1
+python-pptx>=1.0
+# Dépendances de développement / reproduction des documents
+scipy>=1.13
+pypdf>=5.0

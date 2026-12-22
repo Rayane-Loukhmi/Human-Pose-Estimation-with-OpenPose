@@ -1,0 +1,11 @@
+{
+  "python": "3.14.0",
+  "os": "Windows-11-10.0.26300-SP0",
+  "processeur": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "coeurs_logiques": 12,
+  "opencv": "4.13.0",
+  "numpy": "2.3.5",
+  "backend": "OpenCV DNN — CPU (DNN_TARGET_CPU)",
+  "openmp_information": "CPU/HW features: | Parallel framework:            Concurrency",
+  "date": "2026-12-22 15:44:04"
+}

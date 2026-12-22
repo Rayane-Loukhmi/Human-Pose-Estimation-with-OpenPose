@@ -1,0 +1,15 @@
+{
+  "titre": "PoseVision — Estimation de pose humaine 2D avec OpenPose BODY_25",
+  "sous_titre": "Conception, implémentation et évaluation d'une chaîne de vision par ordinateur explicable",
+  "etudiants": [
+    "[Prénom NOM — étudiante ou étudiant 1]",
+    "[Prénom NOM — étudiante ou étudiant 2]"
+  ],
+  "enseignant": "[Nom de l'enseignant(e)]",
+  "filiere": "Génie Informatique — Intelligence Artificielle & Big Data",
+  "module": "Vision Artificielle",
+  "etablissement": "EMSI — École Marocaine des Sciences de l'Ingénieur",
+  "annee_universitaire": "2026–2027",
+  "date": "Décembre 2026",
+  "email": "[adresse e-mail]"
+}

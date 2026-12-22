@@ -1,0 +1,65 @@
+[
+  {
+    "image": "opencv_pose.png",
+    "personnes": 1,
+    "points": [
+      25
+    ],
+    "confiance": [
+      0.692
+    ],
+    "inference_ms": 554.3
+  },
+  {
+    "image": "000000512929.jpg",
+    "personnes_annotees": 2,
+    "personnes_detectees": 2,
+    "points_par_personne": [
+      15,
+      11
+    ],
+    "confiance_moyenne": [
+      0.613,
+      0.574
+    ],
+    "inference_ms": 461.2
+  },
+  {
+    "image": "000000402720.jpg",
+    "personnes_annotees": 3,
+    "personnes_detectees": 3,
+    "points_par_personne": [
+      13,
+      11,
+      10
+    ],
+    "confiance_moyenne": [
+      0.738,
+      0.682,
+      0.7
+    ],
+    "inference_ms": 469.4
+  },
+  {
+    "image": "000000548339.jpg",
+    "personnes_annotees": 5,
+    "personnes_detectees": 6,
+    "points_par_personne": [
+      25,
+      16,
+      14,
+      3,
+      3,
+      4
+    ],
+    "confiance_moyenne": [
+      0.683,
+      0.47,
+      0.312,
+      0.301,
+      0.209,
+      0.166
+    ],
+    "inference_ms": 508.8
+  }
+]

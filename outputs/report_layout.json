@@ -1,0 +1,390 @@
+{
+  "title": "PoseVision — Estimation de pose humaine 2D avec OpenPose BODY_25",
+  "headings": [
+    {
+      "level": 1,
+      "text": "1. Introduction"
+    },
+    {
+      "level": 2,
+      "text": "1.1 Contexte et motivation"
+    },
+    {
+      "level": 2,
+      "text": "1.2 Problématique et question d'ingénierie"
+    },
+    {
+      "level": 2,
+      "text": "1.3 Objectifs et contributions"
+    },
+    {
+      "level": 2,
+      "text": "1.4 Périmètre et limites du projet"
+    },
+    {
+      "level": 2,
+      "text": "1.5 Organisation du rapport"
+    },
+    {
+      "level": 1,
+      "text": "2. État de l'art et positionnement"
+    },
+    {
+      "level": 2,
+      "text": "2.1 Des points clés à la carte de chaleur"
+    },
+    {
+      "level": 2,
+      "text": "2.2 Top-down et bottom-up"
+    },
+    {
+      "level": 2,
+      "text": "2.3 OpenPose et les Part Affinity Fields"
+    },
+    {
+      "level": 2,
+      "text": "2.4 Autres approches et critères de choix"
+    },
+    {
+      "level": 2,
+      "text": "2.5 Synthèse et positionnement du projet"
+    },
+    {
+      "level": 1,
+      "text": "3. Fondements de la méthode"
+    },
+    {
+      "level": 2,
+      "text": "3.1 Formalisation de la pose"
+    },
+    {
+      "level": 2,
+      "text": "3.2 Architecture du réseau"
+    },
+    {
+      "level": 2,
+      "text": "3.3 Cartes de chaleur et cibles gaussiennes"
+    },
+    {
+      "level": 2,
+      "text": "3.4 Part Affinity Fields"
+    },
+    {
+      "level": 2,
+      "text": "3.5 Décodage : des cartes aux personnes"
+    },
+    {
+      "level": 2,
+      "text": "3.6 De la pose aux indicateurs géométriques"
+    },
+    {
+      "level": 2,
+      "text": "3.7 Choix d'implémentation : OpenCV DNN plutôt que la bibliothèque C++"
+    },
+    {
+      "level": 1,
+      "text": "4. Conception et méthodologie"
+    },
+    {
+      "level": 2,
+      "text": "4.1 Exigences fonctionnelles et non fonctionnelles"
+    },
+    {
+      "level": 2,
+      "text": "4.2 Architecture logicielle"
+    },
+    {
+      "level": 2,
+      "text": "4.3 Données : COCO val2017 et échantillon stratifié"
+    },
+    {
+      "level": 2,
+      "text": "4.4 Protocole expérimental"
+    },
+    {
+      "level": 2,
+      "text": "4.5 Métriques : PCK et OKS"
+    },
+    {
+      "level": 2,
+      "text": "4.6 Reproductibilité, matériel et logiciels"
+    },
+    {
+      "level": 2,
+      "text": "4.7 Éthique et protection des données dès la conception"
+    },
+    {
+      "level": 1,
+      "text": "5. Implémentation"
+    },
+    {
+      "level": 2,
+      "text": "5.1 Organisation du dépôt et flux d'exécution"
+    },
+    {
+      "level": 2,
+      "text": "5.2 Chargement du modèle et prétraitement"
+    },
+    {
+      "level": 2,
+      "text": "5.3 Lecture des sorties et permutation des canaux PAF"
+    },
+    {
+      "level": 2,
+      "text": "5.4 Extraction des candidats et appariement"
+    },
+    {
+      "level": 2,
+      "text": "5.5 Indicateurs de posture et sorties structurées"
+    },
+    {
+      "level": 2,
+      "text": "5.6 Interface de démonstration"
+    },
+    {
+      "level": 2,
+      "text": "5.7 Tests et validation"
+    },
+    {
+      "level": 2,
+      "text": "5.8 Dette technique et choix assumés"
+    },
+    {
+      "level": 1,
+      "text": "6. Résultats expérimentaux"
+    },
+    {
+      "level": 2,
+      "text": "6.1 Conditions d'expérience"
+    },
+    {
+      "level": 2,
+      "text": "6.2 Résultats globaux"
+    },
+    {
+      "level": 2,
+      "text": "6.3 Analyse par point clé"
+    },
+    {
+      "level": 2,
+      "text": "6.4 Effet de la strate de surface"
+    },
+    {
+      "level": 2,
+      "text": "6.5 Compromis résolution–précision–latence"
+    },
+    {
+      "level": 2,
+      "text": "6.6 Confiance et qualité : une relation utile mais non calibrée"
+    },
+    {
+      "level": 2,
+      "text": "6.7 Analyse qualitative et typologie des erreurs"
+    },
+    {
+      "level": 2,
+      "text": "6.8 Synthèse et menaces à la validité"
+    },
+    {
+      "level": 1,
+      "text": "7. Discussion"
+    },
+    {
+      "level": 2,
+      "text": "7.1 Ce que les résultats disent — et ne disent pas"
+    },
+    {
+      "level": 2,
+      "text": "7.2 Limites techniques"
+    },
+    {
+      "level": 2,
+      "text": "7.3 Biais, équité et vie privée"
+    },
+    {
+      "level": 2,
+      "text": "7.4 Ce que le projet apporte à un ingénieur IA & Big Data"
+    },
+    {
+      "level": 2,
+      "text": "7.5 Recommandations"
+    },
+    {
+      "level": 1,
+      "text": "8. Passage à l'échelle : une architecture IA & Big Data"
+    },
+    {
+      "level": 2,
+      "text": "8.1 Principes d'architecture"
+    },
+    {
+      "level": 2,
+      "text": "8.2 Collecte et stockage"
+    },
+    {
+      "level": 2,
+      "text": "8.3 Orchestration et calcul"
+    },
+    {
+      "level": 2,
+      "text": "8.4 Diffusion, supervision et MLOps"
+    },
+    {
+      "level": 2,
+      "text": "8.5 Dimensionnement indicatif"
+    },
+    {
+      "level": 2,
+      "text": "8.6 Priorités de mise à l'échelle"
+    },
+    {
+      "level": 1,
+      "text": "9. Conclusion et perspectives"
+    },
+    {
+      "level": 1,
+      "text": "Références bibliographiques"
+    },
+    {
+      "level": 1,
+      "text": "Annexes"
+    },
+    {
+      "level": 2,
+      "text": "A. Table de correspondance BODY_25 et canaux PAF"
+    },
+    {
+      "level": 2,
+      "text": "B. Installation et commandes de reproduction"
+    },
+    {
+      "level": 2,
+      "text": "C. Glossaire"
+    },
+    {
+      "level": 2,
+      "text": "D. Checklist de livraison et personnalisation"
+    }
+  ],
+  "figures": [
+    {
+      "number": 1,
+      "caption": "Aperçu des sorties du prototype : sujet seul, scène sportive multi-personnes et scène de groupe en intérieur."
+    },
+    {
+      "number": 2,
+      "caption": "Topologie BODY_25 : 25 points répartis en cinq familles et 26 membres. Le côté droit du sujet est le côté droit anatomique, représenté à gauche de l'image."
+    },
+    {
+      "number": 3,
+      "caption": "Architecture simplifiée du modèle BODY_25 utilisé : features VGG-19 partagées, deux branches raffinées sur quatre étages et sortie concaténée de 78 canaux."
+    },
+    {
+      "number": 4,
+      "caption": "Vue d'ensemble de la chaîne : une inférence réseau, puis un décodage structuré et des sorties exploitables."
+    },
+    {
+      "number": 5,
+      "caption": "Cartes de chaleur de quatre points (haut) et champs PAF de quatre membres (bas). La teinte des flèches indique l'orientation, leur longueur et le fond l'intensité."
+    },
+    {
+      "number": 6,
+      "caption": "Sensibilité du PCK moyen au seuil de tolérance exprimé en pourcentage de la diagonale de la boîte englobante. La bande représente l'IC 95 % par bootstrap au niveau image."
+    },
+    {
+      "number": 7,
+      "caption": "Distribution de l'OKS par strate de surface. Chaque point est une image ; la ligne pointillée indique la moyenne globale."
+    },
+    {
+      "number": 8,
+      "caption": "PCK @ 0,10 par point clé. Le nombre entre parenthèses indique le nombre d'annotations évaluées ; la ligne pointillée est la moyenne globale."
+    },
+    {
+      "number": 9,
+      "caption": "OKS moyen et PCK @ 0,10 par strate de surface relative. Les écarts entre strates ne sont pas testés statistiquement."
+    },
+    {
+      "number": 10,
+      "caption": "Précision et latence en fonction de la hauteur d'entrée du réseau (sous-ensemble de huit images ; une mesure par réglage et par image)."
+    },
+    {
+      "number": 11,
+      "caption": "Relation entre la confiance moyenne de la personne retenue et l'OKS. La couleur indique la strate de surface."
+    },
+    {
+      "number": 12,
+      "caption": "Quatre régimes à lire ensemble : succès, occultation et posture inhabituelle, contre-jour, scène multi-personnes."
+    },
+    {
+      "number": 13,
+      "caption": "Architecture logique cible en cinq domaines. Les composants sont des choix d'ingénierie possibles, pas des dépendances du prototype."
+    }
+  ],
+  "tables": [
+    {
+      "number": 1,
+      "caption": "Comparaison des deux familles d'approches en estimation de pose 2D."
+    },
+    {
+      "number": 2,
+      "caption": "Positionnement de méthodes représentatives de l'estimation de pose 2D."
+    },
+    {
+      "number": 3,
+      "caption": "Indicateurs géométriques calculés par le prototype et conventions de lecture."
+    },
+    {
+      "number": 4,
+      "caption": "Exigences du projet et éléments de validation."
+    },
+    {
+      "number": 5,
+      "caption": "Modules principaux et responsabilités."
+    },
+    {
+      "number": 6,
+      "caption": "Composition de l'échantillon d'évaluation (24 images, 342 points annotés)."
+    },
+    {
+      "number": 7,
+      "caption": "Synthèse des métriques et de leur interprétation."
+    },
+    {
+      "number": 8,
+      "caption": "Tests automatisés et objectifs vérifiés."
+    },
+    {
+      "number": 9,
+      "caption": "Environnement et réglages de l'expérience de référence."
+    },
+    {
+      "number": 10,
+      "caption": "Résultats globaux de l'évaluation principale (24 images, BODY_25, 368 px)."
+    },
+    {
+      "number": 11,
+      "caption": "Cas qualitatifs représentatifs et interprétation."
+    },
+    {
+      "number": 12,
+      "caption": "Rôle des composants de l'architecture cible."
+    },
+    {
+      "number": 13,
+      "caption": "Correspondance des 25 points BODY_25."
+    },
+    {
+      "number": 14,
+      "caption": "Ordre effectif des 26 couples de canaux PAF du modèle Caffe BODY_25."
+    },
+    {
+      "number": 15,
+      "caption": "Checklist des livrables du projet."
+    }
+  ],
+  "counts": {
+    "headings": 66,
+    "figures": 13,
+    "tables": 15
+  }
+}

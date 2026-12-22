@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.streamlit/secrets.toml
+*.log
+~$*.docx
+~$*.pptx
+data/annotations_trainval2017.zip
+data/annotations/instances_val2017.json
+data/samples/gallery_candidates/
+outputs/examples/contact_*.jpg
+outputs/examples/test_*.jpg
+outputs/report_pages_check.json
+outputs/excel/
+dist/
+
+# Modèle OpenPose : licence académique non commerciale, téléchargement local uniquement
+models/*.caffemodel
+models/*.prototxt
+*.part
+
+# Environnement de développement
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

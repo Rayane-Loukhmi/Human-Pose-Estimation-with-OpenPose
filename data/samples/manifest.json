@@ -1,0 +1,34 @@
+{
+  "name": "PoseVision — galerie multi-personnes",
+  "source": "COCO val2017",
+  "note": "Images de démonstration qualitative ; elles ne font pas partie de l'évaluation chiffrée.",
+  "images": [
+    {
+      "id": 512929,
+      "file_name": "000000512929.jpg",
+      "width": 612,
+      "height": 612,
+      "coco_url": "http://images.cocodataset.org/val2017/000000512929.jpg",
+      "annotated_persons": 2,
+      "annotated_with_8plus_keypoints": 2
+    },
+    {
+      "id": 402720,
+      "file_name": "000000402720.jpg",
+      "width": 612,
+      "height": 612,
+      "coco_url": "http://images.cocodataset.org/val2017/000000402720.jpg",
+      "annotated_persons": 3,
+      "annotated_with_8plus_keypoints": 3
+    },
+    {
+      "id": 548339,
+      "file_name": "000000548339.jpg",
+      "width": 640,
+      "height": 576,
+      "coco_url": "http://images.cocodataset.org/val2017/000000548339.jpg",
+      "annotated_persons": 5,
+      "annotated_with_8plus_keypoints": 3
+    }
+  ]
+}

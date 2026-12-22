@@ -1,0 +1,186 @@
+{
+  "config": {
+    "net_height": 368,
+    "no_resolution": false,
+    "latency_repeats": 18,
+    "no_overlays": false
+  },
+  "agregat": {
+    "n_images": 24,
+    "oks_moyen": 0.7594,
+    "pck_05": 0.7246,
+    "pck_10": 0.8142,
+    "pck_20": 0.8455,
+    "taux_ok": 0.9167,
+    "joints_gt": 342,
+    "joints_predits": 294,
+    "taux_presence": 0.8596,
+    "ic95_oks": [
+      0.6605,
+      0.8396
+    ],
+    "ic95_pck_10": [
+      0.7066,
+      0.9039
+    ],
+    "ic95_pck_20": [
+      0.738,
+      0.9295
+    ],
+    "par_point": [
+      {
+        "index": 0,
+        "point": "Nez",
+        "n_annotes": 22,
+        "n_predits": 20,
+        "taux_presence": 0.9091,
+        "taux_reussite_10": 0.9091,
+        "erreur_normalisee_moyenne": 0.0192
+      },
+      {
+        "index": 1,
+        "point": "Œil gauche",
+        "n_annotes": 17,
+        "n_predits": 17,
+        "taux_presence": 1.0,
+        "taux_reussite_10": 1.0,
+        "erreur_normalisee_moyenne": 0.0195
+      },
+      {
+        "index": 2,
+        "point": "Œil droit",
+        "n_annotes": 20,
+        "n_predits": 19,
+        "taux_presence": 0.95,
+        "taux_reussite_10": 0.95,
+        "erreur_normalisee_moyenne": 0.0203
+      },
+      {
+        "index": 3,
+        "point": "Oreille gauche",
+        "n_annotes": 15,
+        "n_predits": 14,
+        "taux_presence": 0.9333,
+        "taux_reussite_10": 0.9333,
+        "erreur_normalisee_moyenne": 0.0204
+      },
+      {
+        "index": 4,
+        "point": "Oreille droite",
+        "n_annotes": 16,
+        "n_predits": 14,
+        "taux_presence": 0.875,
+        "taux_reussite_10": 0.875,
+        "erreur_normalisee_moyenne": 0.0223
+      },
+      {
+        "index": 5,
+        "point": "Épaule gauche",
+        "n_annotes": 24,
+        "n_predits": 22,
+        "taux_presence": 0.9167,
+        "taux_reussite_10": 0.9167,
+        "erreur_normalisee_moyenne": 0.0288
+      },
+      {
+        "index": 6,
+        "point": "Épaule droite",
+        "n_annotes": 24,
+        "n_predits": 22,
+        "taux_presence": 0.9167,
+        "taux_reussite_10": 0.9167,
+        "erreur_normalisee_moyenne": 0.0306
+      },
+      {
+        "index": 7,
+        "point": "Coude gauche",
+        "n_annotes": 20,
+        "n_predits": 18,
+        "taux_presence": 0.9,
+        "taux_reussite_10": 0.85,
+        "erreur_normalisee_moyenne": 0.0318
+      },
+      {
+        "index": 8,
+        "point": "Coude droit",
+        "n_annotes": 23,
+        "n_predits": 19,
+        "taux_presence": 0.8261,
+        "taux_reussite_10": 0.7826,
+        "erreur_normalisee_moyenne": 0.0259
+      },
+      {
+        "index": 9,
+        "point": "Poignet gauche",
+        "n_annotes": 20,
+        "n_predits": 18,
+        "taux_presence": 0.9,
+        "taux_reussite_10": 0.85,
+        "erreur_normalisee_moyenne": 0.0313
+      },
+      {
+        "index": 10,
+        "point": "Poignet droit",
+        "n_annotes": 23,
+        "n_predits": 19,
+        "taux_presence": 0.8261,
+        "taux_reussite_10": 0.7826,
+        "erreur_normalisee_moyenne": 0.0309
+      },
+      {
+        "index": 11,
+        "point": "Hanche gauche",
+        "n_annotes": 24,
+        "n_predits": 19,
+        "taux_presence": 0.7917,
+        "taux_reussite_10": 0.6667,
+        "erreur_normalisee_moyenne": 0.0462
+      },
+      {
+        "index": 12,
+        "point": "Hanche droite",
+        "n_annotes": 24,
+        "n_predits": 18,
+        "taux_presence": 0.75,
+        "taux_reussite_10": 0.6667,
+        "erreur_normalisee_moyenne": 0.0465
+      },
+      {
+        "index": 13,
+        "point": "Genou gauche",
+        "n_annotes": 19,
+        "n_predits": 14,
+        "taux_presence": 0.7368,
+        "taux_reussite_10": 0.6316,
+        "erreur_normalisee_moyenne": 0.0525
+      },
+      {
+        "index": 14,
+        "point": "Genou droit",
+        "n_annotes": 18,
+        "n_predits": 16,
+        "taux_presence": 0.8889,
+        "taux_reussite_10": 0.8333,
+        "erreur_normalisee_moyenne": 0.0429
+      },
+      {
+        "index": 15,
+        "point": "Cheville gauche",
+        "n_annotes": 17,
+        "n_predits": 11,
+        "taux_presence": 0.6471,
+        "taux_reussite_10": 0.5882,
+        "erreur_normalisee_moyenne": 0.0442
+      },
+      {
+        "index": 16,
+        "point": "Cheville droite",
+        "n_annotes": 16,
+        "n_predits": 14,
+        "taux_presence": 0.875,
+        "taux_reussite_10": 0.8125,
+        "erreur_normalisee_moyenne": 0.0452
+      }
+    ]
+  }
+}
