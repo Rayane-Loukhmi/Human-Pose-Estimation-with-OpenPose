@@ -55,6 +55,7 @@ Le SVM est retenu comme modèle par défaut ; le KNN reste sélectionnable dans 
 | Tests | [`tests/`](tests/) — 16 tests (9 OpenPose + 7 Sujet 9) |
 | Rapport v1 OpenPose BODY_25 (complément) | [`rapport/Rapport_PoseVision.pdf`](rapport/Rapport_PoseVision.pdf) |
 | Guide de soutenance v1 (méthode) | [`docs/GUIDE_SOUTENANCE.md`](docs/GUIDE_SOUTENANCE.md) |
+| **Guide d'utilisation pas à pas** | [`docs/GUIDE_UTILISATION.md`](docs/GUIDE_UTILISATION.md) |
 
 ## Démarrage rapide
 
