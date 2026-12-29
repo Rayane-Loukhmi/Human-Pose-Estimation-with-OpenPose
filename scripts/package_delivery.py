@@ -42,6 +42,8 @@ def wanted(path: Path) -> bool:
         return False
     if path.suffix.lower() in {".pyc", ".pyo", ".log"} or path.name.startswith("~$"):
         return False
+    if path.name.startswith(".~lock.") or path.name == "pptx_15slides_dump.txt":
+        return False
     if path.name.endswith(".part"):
         return False
     return True

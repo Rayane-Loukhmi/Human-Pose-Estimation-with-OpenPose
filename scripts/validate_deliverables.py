@@ -104,6 +104,16 @@ def main() -> None:
     for name in ("dataset_examples.png", "temporal_filter.png", "model_comparison.png", "confusion_matrices.png", "feature_pca.png"):
         path = ROOT / "outputs" / "posture" / name
         require(path.exists() and path.stat().st_size > 5000, f"figure Sujet 9 : {name}")
+    glossary_pdf = ROOT / "docs" / "Glossaire_Technique_Soutenance_15slides.pdf"
+    glossary_docx = ROOT / "docs" / "Glossaire_Technique_Soutenance_15slides.docx"
+    require(glossary_pdf.exists() and glossary_pdf.stat().st_size > 5000, "glossaire technique PDF présent")
+    require(glossary_docx.exists() and glossary_docx.stat().st_size > 5000, "glossaire technique Word présent")
+    glossary = pymupdf.open(glossary_pdf)
+    require(len(glossary) == 11, f"glossaire technique : {len(glossary)} pages (11 attendues)")
+    glossary_text = "\n".join(page.get_text("text") for page in glossary)
+    for needle in ("116 termes", "StratifiedGroupKFold", "One Euro", "NIST AI RMF", "Matrice de confusion", "Index des termes par diapositive"):
+        require(needle.lower() in glossary_text.lower(), f"glossaire contient « {needle} »")
+    glossary.close()
 
     archive = ROOT / "dist" / "PoseVision_Sujet9_Posture_v2.zip"
     if archive.exists():
@@ -121,6 +131,7 @@ def main() -> None:
         require(any(n.endswith("tests/test_subject9.py") for n in names), "archive : tests Sujet 9 présents")
         require(any(n.endswith("Rapport_Sujet9_Posture.pdf") for n in names), "archive : rapport Sujet 9 présent")
         require(any(n.endswith("Soutenance_Sujet9_Posture.pptx") for n in names), "archive : soutenance Sujet 9 présente")
+        require(any(n.endswith("Glossaire_Technique_Soutenance_15slides.pdf") for n in names), "archive : glossaire technique présent")
         require(not any("/data/mpii/images/" in n or "/data/mpii/official/" in n for n in names),
                 "archive : images MPII brutes exclues")
     print("\nValidation terminée avec succès.")

@@ -1,0 +1,25 @@
+{
+  "terms": 116,
+  "sections": [
+    {
+      "title": "1. Pose, modèles de vision et temps réel",
+      "count": 32
+    },
+    {
+      "title": "2. Données, protocole et évaluation",
+      "count": 29
+    },
+    {
+      "title": "3. Prétraitement, features et réduction de dimension",
+      "count": 21
+    },
+    {
+      "title": "4. Modèles et apprentissage",
+      "count": 22
+    },
+    {
+      "title": "5. Droit, éthique et ingénierie",
+      "count": 12
+    }
+  ]
+}

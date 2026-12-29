@@ -7,6 +7,7 @@ venv/
 *.log
 ~$*.docx
 ~$*.pptx
+.~lock.*
 data/annotations_trainval2017.zip
 data/annotations/instances_val2017.json
 data/samples/gallery_candidates/
