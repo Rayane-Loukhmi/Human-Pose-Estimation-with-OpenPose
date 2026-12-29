@@ -114,6 +114,16 @@ def main() -> None:
     for needle in ("116 termes", "StratifiedGroupKFold", "One Euro", "NIST AI RMF", "Matrice de confusion", "Index des termes par diapositive"):
         require(needle.lower() in glossary_text.lower(), f"glossaire contient « {needle} »")
     glossary.close()
+    guide_pdf = ROOT / "docs" / "Comprendre_Plateforme_Streamlit_PoseVision.pdf"
+    guide_docx = ROOT / "docs" / "Comprendre_Plateforme_Streamlit_PoseVision.docx"
+    require(guide_pdf.exists() and guide_pdf.stat().st_size > 5000, "guide Streamlit PDF présent")
+    require(guide_docx.exists() and guide_docx.stat().st_size > 5000, "guide Streamlit Word présent")
+    guide_doc = pymupdf.open(guide_pdf)
+    require(len(guide_doc) == 16, f"guide Streamlit : {len(guide_doc)} pages (16 attendues)")
+    guide_text = "\n".join(page.get_text("text") for page in guide_doc)
+    for needle in ("En 1 minute", "Reconnaissance de posture", "Données & modèles", "Lissage & temps réel", "Méthode & OpenPose", "One Euro", "73,1 %"):
+        require(needle in guide_text, f"guide Streamlit contient « {needle} »")
+    guide_doc.close()
 
     archive = ROOT / "dist" / "PoseVision_Sujet9_Posture_v2.zip"
     if archive.exists():
@@ -132,6 +142,7 @@ def main() -> None:
         require(any(n.endswith("Rapport_Sujet9_Posture.pdf") for n in names), "archive : rapport Sujet 9 présent")
         require(any(n.endswith("Soutenance_Sujet9_Posture.pptx") for n in names), "archive : soutenance Sujet 9 présente")
         require(any(n.endswith("Glossaire_Technique_Soutenance_15slides.pdf") for n in names), "archive : glossaire technique présent")
+        require(any(n.endswith("Comprendre_Plateforme_Streamlit_PoseVision.pdf") for n in names), "archive : guide Streamlit présent")
         require(not any("/data/mpii/images/" in n or "/data/mpii/official/" in n for n in names),
                 "archive : images MPII brutes exclues")
     print("\nValidation terminée avec succès.")

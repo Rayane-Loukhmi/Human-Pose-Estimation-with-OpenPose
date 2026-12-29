@@ -47,7 +47,7 @@ cd Human-Pose-Estimation-with-OpenPose
 ### Option B — utiliser l'archive de la release
 
 Téléchargez l'archive :
-<https://github.com/Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose/releases/download/v2.2.0/PoseVision_Sujet9_Posture_v2.zip>,
+<https://github.com/Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose/releases/download/v2.3.0/PoseVision_Sujet9_Posture_v2.zip>,
 décompressez-la, puis ouvrez un terminal dans le dossier `PoseVision`.
 
 ### Vérifier que vous êtes au bon endroit
@@ -458,4 +458,5 @@ python scripts/webcam_demo.py --help
 
 Pour toute question sur les résultats, les classes ou les limites, consultez le
 [rapport Sujet 9](../rapport/Rapport_Sujet9_Posture.pdf), le
-[glossaire technique](../docs/Glossaire_Technique_Soutenance_15slides.pdf) et le [README](../README.md).
+[glossaire technique](../docs/Glossaire_Technique_Soutenance_15slides.pdf), le
+[guide pédagogique de la plateforme](../docs/Comprendre_Plateforme_Streamlit_PoseVision.pdf) et le [README](../README.md).

@@ -434,8 +434,9 @@ with tab_method:
     if teaser.exists():
         st.image(str(teaser), caption="Référence OpenPose BODY_25 — projet initial conservé comme baseline.", use_container_width=True)
     st.markdown(
-        "**Limites.** 24 images d'entraînement par classe après détection ; classes issues d'activités MPII et d'une règle "
-        "géométrique pour « bras levés » ; confusion principale assis/debout ; évaluation sur images fixes et non sur vidéos réelles. "
+        "**Limites.** Après détection : 335 images d'entraînement (113 debout, 110 assis, 112 bras levés) et 78 images de test "
+        "(28 debout, 22 assis, 28 bras levés) ; classes issues d'activités MPII et d'une règle géométrique pour « bras levés » ; "
+        "confusion principale assis/debout ; évaluation sur images fixes et non sur vidéos réelles. "
         "Les prédictions sont une aide à la lecture, jamais un diagnostic."
     )
 
