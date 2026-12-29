@@ -91,10 +91,10 @@ def main() -> None:
     require("—" not in "\n".join(doc9[2].get_text("text").splitlines()[-3:]), "table des matières Sujet 9 résolue")
     doc9.close()
     deck9_pdf = pymupdf.open(deck9)
-    require(len(deck9_pdf) == 12, f"soutenance Sujet 9 : {len(deck9_pdf)} diapositives (12 attendues)")
+    require(len(deck9_pdf) == 15, f"soutenance Sujet 9 : {len(deck9_pdf)} diapositives (15 attendues)")
     deck9_pdf.close()
     prs9 = Presentation(str(pptx9))
-    require(len(prs9.slides) == 12, "PowerPoint Sujet 9 : 12 diapositives")
+    require(len(prs9.slides) == 15, "PowerPoint Sujet 9 : 15 diapositives")
     require(all(s.notes_slide.notes_text_frame.text.strip() for s in prs9.slides), "PowerPoint Sujet 9 : notes présentes")
     metrics9 = json.loads((ROOT / "outputs" / "posture" / "metrics.json").read_text(encoding="utf-8"))["metrics"]
     require(abs(metrics9["svm"]["accuracy"] - 0.7308) < 1e-4, f"Sujet 9 accuracy SVM = {metrics9['svm']['accuracy']}")

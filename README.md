@@ -46,8 +46,8 @@ Le SVM est retenu comme modèle par défaut ; le KNN reste sélectionnable dans 
 | Livrable | Emplacement |
 |---|---|
 | **Rapport Sujet 9 (21 pages, Word + PDF)** | [`rapport/Rapport_Sujet9_Posture.pdf`](rapport/Rapport_Sujet9_Posture.pdf) · [`.docx`](rapport/Rapport_Sujet9_Posture.docx) |
-| **Soutenance Sujet 9 (12 diapositives, notes incluses)** | [`presentation/Soutenance_Sujet9_Posture.pptx`](presentation/Soutenance_Sujet9_Posture.pptx) · [`.pdf`](presentation/Soutenance_Sujet9_Posture.pdf) |
-| Archive complète | [Release GitHub v2.0.0](https://github.com/Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose/releases/tag/v2.0.0) |
+| **Soutenance Sujet 9 (15 diapositives, notes incluses)** | [`presentation/Soutenance_Sujet9_Posture.pptx`](presentation/Soutenance_Sujet9_Posture.pptx) · [`.pdf`](presentation/Soutenance_Sujet9_Posture.pdf) |
+| Archive complète | [Release GitHub v2.1.0](https://github.com/Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose/releases/tag/v2.1.0) |
 | Application Sujet 9 | [`app/posture_app.py`](app/posture_app.py) |
 | Script webcam | [`scripts/webcam_demo.py`](scripts/webcam_demo.py) · [`src/realtime.py`](src/realtime.py) |
 | Données et métriques | [`data/mpii/manifest.json`](data/mpii/manifest.json) · [`data/mpii/processed/`](data/mpii/processed/) · [`outputs/posture/`](outputs/posture/) |

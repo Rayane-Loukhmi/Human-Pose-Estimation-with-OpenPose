@@ -1,4 +1,4 @@
-"""Construit la soutenance du sujet 9 (12 diapositives, français, notes incluses).
+"""Construit la soutenance du sujet 9 (15 diapositives, français, notes incluses).
 
 Usage :
     python scripts/build_slides_subject9.py
@@ -41,7 +41,7 @@ def base9(prs: Presentation, num: int, kicker: str, title: str):
     rect(slide, 0.55, 0.42, 0.32, 0.055, CORAL)
     text(slide, kicker.upper(), 0.98, 0.34, 9.5, 0.28, size=9.2, ink=CORAL, bold=True)
     text(slide, title, 0.55, 0.69, 12.15, 0.72, size=25.5 if len(title) < 58 else 23.5, ink=INK, font="Georgia", bold=True, line=0.98)
-    text(slide, f"{num:02d} / 12", 11.92, 0.42, 0.85, 0.25, size=9, ink=MUTED, align=PP_ALIGN.RIGHT, bold=True)
+    text(slide, f"{num:02d} / 15", 11.92, 0.42, 0.85, 0.25, size=9, ink=MUTED, align=PP_ALIGN.RIGHT, bold=True)
     rect(slide, 0.55, 7.12, 12.23, 0.012, GRID)
     text(slide, "PoseVision · Sujet 9 · MediaPipe Pose 33 points · KNN / SVM · MPII Human Pose", 0.55, 7.18, 9.8, 0.2, size=8.2, ink=MUTED)
     text(slide, f"EMSI · {CFG['annee_universitaire']}", 10.8, 7.18, 1.98, 0.2, size=8.2, ink=MUTED, align=PP_ALIGN.RIGHT)
@@ -94,8 +94,38 @@ def build() -> Path:
     text(slide, "OpenPose BODY_25 (version 1) reste une référence méthodologique ; le classifieur de posture utilise les features MediaPipe imposées par le sujet.", 0.6, 6.73, 12.0, 0.24, size=9.3, ink=MUTED, italic=True)
     notes(slide, "Le sujet impose quatre phases. Nous les avons implémentées dans cet ordre : prétraitement et lissage, extraction MediaPipe 33 points 3D, apprentissage KNN/SVM sur MPII, puis reconnaissance en temps réel. OpenPose reste la référence de l'énoncé et de la version 1, mais les features du classifieur sont bien celles de MediaPipe Pose.")
 
-    # 03 — données
-    slide = base9(prs, 3, "02 · Données", "MPII Human Pose : trois postures, des vidéos séparées")
+    # 03 — choix des modèles
+    slide = base9(prs, 3, "02 · Choix des modèles", "Pourquoi OpenPose, MediaPipe, KNN et SVM ?")
+    choices = [
+        ("RÉFÉRENCE DU SUJET · VERSION 1", "OpenPose BODY_25", TEAL, PALE_TEAL, "CBE2E1",
+         "25 points 2D, champs PAF, multi-personnes en une passe. Conservé comme baseline méthodologique.",
+         "Limite pour ce sujet : sortie 2D, 25 points, intégration Caffe plus lourde."),
+        ("EXTRACTION DES FEATURES", "MediaPipe Pose", GOLD, "FFF7E6", "EAD7A8",
+         "BlazePose : 33 points, coordonnées monde x/y/z, 41 ms médian sur CPU, API Python légère.",
+         "Retenu : conforme au sujet, 3D et rapide sur CPU."),
+        ("CLASSIFIEUR · BASELINE", "KNN", TEAL, PALE_TEAL, "CBE2E1",
+         "Vote des k = 9 plus proches voisins après PCA ; poids 1/distance, distance euclidienne.",
+         "Retenu comme comparateur : simple, interprétable, non paramétrique."),
+        ("CLASSIFIEUR · MODÈLE PAR DÉFAUT", "SVM RBF", CORAL, PALE_PEACH, "F2D5C3",
+         "Marge maximale et noyau RBF : C = 10, γ = 0,001, 12 composantes PCA.",
+         "Retenu par défaut : meilleur F1 macro et meilleure séparation des classes."),
+    ]
+    for i, (tag, name, col, fill, line, body, verdict) in enumerate(choices):
+        x = 0.55 + (i % 2) * 6.2
+        y = 1.48 + (i // 2) * 2.14
+        rect(slide, x, y, 6.03, 1.98, fill, line=line, radius=True)
+        text(slide, tag, x + 0.24, y + 0.16, 5.45, 0.24, size=8.5, ink=col, bold=True)
+        text(slide, name, x + 0.24, y + 0.43, 5.5, 0.36, size=19.5, ink=INK, font="Georgia", bold=True)
+        text(slide, body, x + 0.24, y + 0.87, 5.5, 0.52, size=10.8, ink=MUTED, line=1.02)
+        text(slide, verdict, x + 0.24, y + 1.5, 5.5, 0.34, size=10.4, ink=col, bold=True, line=1.0)
+    rect(slide, 0.55, 5.96, 12.23, 0.66, PALE_SAND, radius=True)
+    rich_text(slide, [("Critères de choix   ", 9.2, CORAL, True),
+                      ("conformité au sujet · qualité des points 3D · coût CPU · simplicité et interprétabilité · performance mesurée.", 12.0, INK, True)],
+              0.82, 6.14, 11.8, 0.32)
+    notes(slide, "Ce slide explique pourquoi chaque brique a été retenue. OpenPose BODY_25 reste la référence de l'énoncé et notre baseline de la version 1 ; pour la classification de posture, le sujet impose MediaPipe Pose : il fournit 33 points 3D en environ 41 ms sur CPU, avec une API légère. KNN est notre comparateur simple et interprétable ; le SVM RBF est retenu par défaut car il obtient le meilleur F1 macro et une meilleure séparation des classes. Les critères sont la conformité au sujet, la qualité des features, le coût CPU, la simplicité et la performance mesurée.")
+
+    # 04 — données
+    slide = base9(prs, 4, "03 · Données", "MPII Human Pose : trois postures, des vidéos séparées")
     kpi(slide, 0.55, 1.5, 2.7, 1.25, "450", "IMAGES SÉLECTIONNÉES", "360 train + 90 test", CORAL, 28)
     kpi(slide, 3.42, 1.5, 2.7, 1.25, "413", "POSES EXTRAITES", f"{EXTRACTION['detection_rate'] * 100:.1f} % de détection MediaPipe", TEAL, 28)
     kpi(slide, 6.29, 1.5, 2.7, 1.25, "3 × 120", "TRAIN ÉQUILIBRÉ", "3 × 30 images de test", GOLD, 26)
@@ -112,8 +142,8 @@ def build() -> Path:
     text(slide, "Images MPII de validation avec les 33 points MediaPipe ; le libellé est la classe de référence.", 6.62, 6.87, 5.99, 0.22, size=8.6, ink=MUTED, align=PP_ALIGN.CENTER)
     notes(slide, "MPII fournit les activités et les points 2D. Nous avons défini deux classes par le vocabulaire des activités — standing et sitting — et une classe bras levés par une règle géométrique sur les poignets. 450 images sont sélectionnées, 360 pour l'entraînement et 90 pour le test, avec des vidéos sources disjointes. MediaPipe détecte une pose sur 413 images, soit 91,8 %.")
 
-    # 04 — prétraitement
-    slide = base9(prs, 4, "03 · Prétraitement", "Stabiliser avant de classer : le filtre One Euro")
+    # 05 — prétraitement
+    slide = base9(prs, 5, "04 · Prétraitement", "Stabiliser avant de classer : le filtre One Euro")
     cards = [
         ("1", "Normaliser", "Largeur ≤ 960 px, hauteur ≤ 720 px ; ratio conservé."),
         ("2", "Lisser", "One Euro sur les 99 coordonnées : f_c = f_min + β·|vitesse lissée|."),
@@ -132,8 +162,8 @@ def build() -> Path:
     text(slide, "Séquence MPII debout perturbée : ±2,5 px, ±1,4°, échelle ±1,2 %, bruit σ = 2,4.", 6.76, 6.58, 5.9, 0.22, size=8.7, ink=MUTED, align=PP_ALIGN.CENTER)
     notes(slide, "Le prétraitement combine trois idées : normaliser la résolution, lisser chaque coordonnée avec un filtre One Euro, puis voter sur les sept dernières prédictions. Sur une séquence MPII perturbée de 60 trames, le sautillement moyen baisse de 76,5 % et les deux changements de classe transitoires disparaissent. C'est une séquence contrôlée : cela démontre le filtre, pas la robustesse à toutes les webcams.")
 
-    # 05 — extraction
-    slide = base9(prs, 5, "04 · Extraction", "MediaPipe Pose : 33 points 3D sur CPU")
+    # 06 — extraction
+    slide = base9(prs, 6, "05 · Extraction", "MediaPipe Pose : 33 points 3D sur CPU")
     bullets(slide, [
         "**MediaPipe Pose (BlazePose)** via `mediapipe.solutions.pose.Pose`, `model_complexity=1`, sans GPU.",
         "Deux espaces : **image** (x, y, z normalisés) et **monde** (mètres, origine au bassin).",
@@ -150,8 +180,39 @@ def build() -> Path:
     text(slide, "Exemple de sortie : posture Bras levés reconnue avec 97 % de confiance.", 7.28, 6.58, 5.4, 0.22, size=8.8, ink=MUTED, align=PP_ALIGN.CENTER)
     notes(slide, "MediaPipe Pose est la brique d'extraction imposée par le sujet. Il fournit 33 points en 3D, dans l'image et dans un repère monde centré sur le bassin. Nous utilisons le repère monde, centré et normalisé par la longueur du tronc, pour obtenir 99 features invariantes à la position et à la taille. L'extraction prend environ 41 ms par image sur CPU.")
 
-    # 06 — apprentissage
-    slide = base9(prs, 6, "05 · Apprentissage", "KNN et SVM, sans fuite entre train et test")
+    # 07 — pourquoi KNN et SVM
+    slide = base9(prs, 7, "06 · Pourquoi KNN et SVM ?", "Deux classifieurs simples, adaptés à 335 exemples")
+    rect(slide, 0.55, 1.45, 12.23, 0.46, PALE_SAND, radius=True)
+    rich_text(slide, [("CONTRAINTE   ", 8.8, CORAL, True),
+                      ("335 exemples d'entraînement · 99 features · CPU · sortie temps réel", 12.2, INK, True)],
+              0.82, 1.56, 11.8, 0.27)
+    rect(slide, 0.55, 2.05, 6.03, 2.5, PALE_TEAL, line="CBE2E1", radius=True)
+    text(slide, "KNN — raisonner par voisinage", 0.82, 2.2, 5.5, 0.36, size=17.5, ink=TEAL, font="Georgia", bold=True)
+    bullets(slide, [
+        "**Hypothèse** : des postures proches dans l'espace normalisé ont la même classe.",
+        "**Réglage** : k = 9 voisins, vote pondéré par 1/distance, distance euclidienne.",
+        "**Pourquoi lui** : aucune frontière à apprendre, multiclasses natif, très lisible.",
+        "**Limite** : sensible à la dimension et aux classes qui se chevauchent.",
+    ], 0.82, 2.65, 5.5, 1.78, size=10.2, gap=4, bullet_color=TEAL)
+    rect(slide, 6.75, 2.05, 6.03, 2.5, PALE_PEACH, line="F2D5C3", radius=True)
+    text(slide, "SVM RBF — séparer par une marge", 7.02, 2.2, 5.5, 0.36, size=17.5, ink=CORAL, font="Georgia", bold=True)
+    bullets(slide, [
+        "**Hypothèse** : une frontière à marge maximale, non linéaire grâce au noyau RBF.",
+        "**Réglage** : C = 10 (erreurs tolérées), γ = 0,001 (portée), 12 composantes PCA.",
+        "**Pourquoi lui** : efficace sur petits effectifs, bon compromis biais-variance.",
+        "**Limite** : réglage plus sensible, probabilités Platt non calibrées.",
+    ], 7.02, 2.65, 5.5, 1.78, size=10.2, gap=4, bullet_color=CORAL)
+    rect(slide, 0.55, 4.76, 12.23, 1.78, WHITE, line=GRID, radius=True)
+    text(slide, "Pourquoi pas un réseau profond ni un gradient boosting ?", 0.82, 4.92, 11.5, 0.32, size=14.2, ink=INK, font="Georgia", bold=True)
+    bullets(slide, [
+        "**335 exemples seulement** : un réseau profond risque le surapprentissage et demanderait davantage de données.",
+        "**Le sujet impose KNN ou SVM** : rester dans ce périmètre permet une comparaison directe et lisible.",
+        "**Coût et explicabilité** : quelques secondes d'entraînement sur CPU, un comportement simple à justifier devant un jury.",
+    ], 0.84, 5.34, 11.55, 1.1, size=10.8, gap=3, bullet_color=GOLD)
+    notes(slide, "Pourquoi KNN et SVM plutôt qu'un réseau profond ? Nous avons seulement 335 images d'entraînement après extraction MediaPipe. Un réseau profond risquerait fortement le surapprentissage et serait plus difficile à justifier et à déployer en temps réel sur CPU. Le sujet impose de toute façon KNN ou SVM. KNN raisonne par voisinage : il est très simple et sert de baseline. SVM RBF apprend une frontière à marge maximale, ce qui est adapté à un petit effectif de 99 variables ; il est retenu comme modèle par défaut. Les deux s'entraînent en quelques secondes et restent explicables.")
+
+    # 08 — protocole
+    slide = base9(prs, 8, "07 · Protocole", "Un protocole sans fuite, un test tenu à l'écart")
     steps = [
         ("01", "Features", "335 images d'entraînement, 99 dimensions."),
         ("02", "StandardScaler + PCA", "PCA à 95 % de variance, ajustée dans chaque pli."),
@@ -165,22 +226,28 @@ def build() -> Path:
         text(slide, num, x + 0.22, 1.63, 0.6, 0.38, size=20, ink=[CORAL, TEAL, GOLD, INK][i], font="Georgia", bold=True)
         text(slide, title, x + 0.83, 1.65, 1.92, 0.55, size=12.3, ink=INK, bold=True, line=0.98)
         text(slide, body, x + 0.22, 2.27, 2.44, 0.6, size=9.6, ink=MUTED, line=0.98)
-    # modèles côte à côte
-    rect(slide, 0.55, 3.35, 6.02, 2.92, PALE_TEAL, line="CBE2E1", radius=True)
-    text(slide, "KNN", 0.83, 3.54, 2.0, 0.42, size=25, ink=TEAL, font="Georgia", bold=True)
-    text(slide, "k = 9  ·  poids = distance  ·  distance euclidienne", 0.84, 4.02, 5.35, 0.3, size=13.0, ink=INK, bold=True)
-    text(slide, "F1 macro CV : 64,2 %  ·  12 composantes PCA", 0.84, 4.42, 5.2, 0.28, size=11.6, ink=MUTED)
-    text(slide, "Non paramétrique, simple à expliquer ; sensible à la dimension et à l'échelle.", 0.84, 4.93, 5.15, 0.62, size=11.2, ink=MUTED, line=1.05)
-    rect(slide, 6.76, 3.35, 6.02, 2.92, PALE_PEACH, line="F2D5C3", radius=True)
-    text(slide, "SVM RBF", 7.04, 3.54, 3.0, 0.42, size=25, ink=CORAL, font="Georgia", bold=True)
-    text(slide, "C = 10  ·  γ = 0,001  ·  noyau RBF", 7.05, 4.02, 5.35, 0.3, size=13.0, ink=INK, bold=True)
-    text(slide, "F1 macro CV : 68,2 %  ·  12 composantes PCA", 7.05, 4.42, 5.2, 0.28, size=11.6, ink=MUTED)
-    text(slide, "Frontière non linéaire, bon compromis biais-variance sur 335 exemples.", 7.05, 4.93, 5.15, 0.62, size=11.2, ink=MUTED, line=1.05)
-    text(slide, "Critère de sélection : F1 macro moyen en validation croisée, pas le score de test.", 0.62, 6.58, 11.9, 0.28, size=11.2, ink=INK, bold=True, align=PP_ALIGN.CENTER)
-    notes(slide, "Les deux modèles suivent exactement le même pipeline : standardisation, PCA à 95 % de variance, classifieur. La PCA est ajustée dans chaque pli. Les groupes de validation sont les vidéos : aucune vidéo n'est partagée entre les plis ni avec le test. Le test de 78 images n'est utilisé qu'une seule fois, à la fin.")
+    rect(slide, 0.55, 3.32, 6.02, 2.55, PALE_TEAL, line="CBE2E1", radius=True)
+    text(slide, "Ce que nous optimisons", 0.82, 3.5, 5.3, 0.32, size=15.5, ink=TEAL, font="Georgia", bold=True)
+    bullets(slide, [
+        "**KNN** : k ∈ {3, 5, 7, 9, 11, 15, 21}, poids uniforme/distance, distance euclidienne/Manhattan.",
+        "**SVM** : C ∈ {0,1, 1, 10, 100}, γ ∈ {scale, 0,001, 0,01, 0,1}.",
+        "**Critère unique** : F1 macro moyen en validation croisée.",
+        "Même pipeline pour les deux : standardisation puis PCA à 95 %.",
+    ], 0.82, 3.92, 5.48, 1.78, size=10.3, gap=4, bullet_color=TEAL)
+    rect(slide, 6.75, 3.32, 6.03, 2.55, PALE_PEACH, line="F2D5C3", radius=True)
+    text(slide, "Ce que nous évitons", 7.02, 3.5, 5.3, 0.32, size=15.5, ink=CORAL, font="Georgia", bold=True)
+    bullets(slide, [
+        "Mélanger des images d'une même vidéo entre train et test.",
+        "Ajuster le scaler ou la PCA sur l'ensemble des données.",
+        "Choisir les hyperparamètres sur le test.",
+        "Tester plusieurs fois puis garder le meilleur score.",
+    ], 7.02, 3.92, 5.48, 1.78, size=10.5, gap=5, bullet_color=CORAL)
+    rect(slide, 0.55, 6.08, 12.23, 0.5, PALE_SAND, radius=True)
+    text(slide, "Le test (78 images, 43 vidéos) n'est regardé qu'une seule fois, après le choix complet des modèles.", 0.82, 6.2, 11.8, 0.26, size=11.5, ink=INK, bold=True, align=PP_ALIGN.CENTER)
+    notes(slide, "Le protocole est conçu pour éviter toute fuite. Les vidéos sont les groupes de validation : une même vidéo ne peut pas apparaître à la fois dans l'entraînement et dans un pli de validation, ni dans le test. Le scaler et la PCA sont ajustés à l'intérieur de chaque pli. Nous cherchons les hyperparamètres avec un F1 macro moyen, puis nous figeons le modèle et nous n'utilisons le test qu'une seule fois. C'est ce qui rend le score de 73,1 % crédible, même si l'échantillon reste petit.")
 
-    # 07 — résultats
-    slide = base9(prs, 7, "06 · Résultats", "Le SVM devant le KNN et la baseline")
+    # 09 — résultats
+    slide = base9(prs, 9, "08 · Résultats", "Le SVM devant le KNN et la baseline")
     kpi(slide, 0.55, 1.5, 2.92, 1.5, pct(SV["accuracy"]), "ACCURACY SVM", f"IC 95 % : {pct(SV['accuracy_ic95'][0])} – {pct(SV['accuracy_ic95'][1])}", CORAL, 27)
     kpi(slide, 3.64, 1.5, 2.92, 1.5, pct(SV["macro_f1"]), "F1 MACRO SVM", f"balanced accuracy : {pct(SV['balanced_accuracy'])}", TEAL, 27)
     kpi(slide, 6.73, 1.5, 2.92, 1.5, pct(KN["accuracy"]), "ACCURACY KNN", f"F1 macro : {pct(KN['macro_f1'])}", GOLD, 27)
@@ -196,10 +263,10 @@ def build() -> Path:
         "IC 95 % large (62,8–82,0 %) : 78 images de test seulement.",
     ], 6.9, 3.72, 5.56, 2.45, size=11.2, gap=6)
     text(slide, "Modèle retenu : SVM RBF. KNN reste disponible dans l'interface pour comparer.", 0.6, 6.65, 12.0, 0.25, size=10.4, ink=MUTED, align=PP_ALIGN.CENTER, italic=True)
-    notes(slide, "Sur les 78 images de test issues de 43 vidéos jamais vues, le SVM obtient 73,1 % d'accuracy et 71,8 % de F1 macro. Le KNN obtient 66,7 % d'accuracy. La baseline majoritaire est à 35,9 %. Le SVM est retenu comme modèle par défaut, mais l'intervalle de confiance de l'accuracy est large : il faut rester humble sur la précision de cette estimation.")
+    notes(slide, "Sur les 78 images de test issues de 43 vidéos jamais vues, le SVM obtient 73,1 % d'accuracy et 71,8 % de F1 macro. Le KNN obtient 66,7 % d'accuracy. La baseline majoritaire est à 28,2 %. Le SVM est retenu comme modèle par défaut, mais l'intervalle de confiance de l'accuracy est large : il faut rester humble sur la précision de cette estimation.")
 
-    # 08 — erreurs
-    slide = base9(prs, 8, "07 · Erreurs", "Là où le classifieur hésite : assis ou debout ?")
+    # 10 — erreurs
+    slide = base9(prs, 10, "09 · Erreurs", "Là où le classifieur hésite : assis ou debout ?")
     rect(slide, 0.55, 1.5, 7.0, 5.15, WHITE, line=GRID, radius=True)
     pic_fit(slide, POSTURE / "confusion_matrices.png", 0.7, 1.63, 6.7, 4.88)
     rect(slide, 7.82, 1.5, 4.96, 1.15, PALE_PEACH, line="F2D5C3", radius=True)
@@ -213,8 +280,49 @@ def build() -> Path:
     ], 8.02, 2.92, 4.55, 3.5, size=11.3, gap=8)
     notes(slide, "Le SVM est bon sur les bras levés, avec 86 % de rappel, mais faible sur assis, avec 55 % de rappel. La matrice montre une confusion symétrique entre debout et assis. Trois causes : l'étiquette vient de l'activité MPII, le repère du sol manque, et les jambes sont moins bien estimées. La piste la plus directe est d'ajouter des angles de hanche et de genou et des coordonnées non normalisées par la taille.")
 
-    # 09 — temps réel
-    slide = base9(prs, 9, "08 · Temps réel", "De la trame à la posture, en boucle")
+    # 11 — pourquoi le SVM est retenu
+    slide = base9(prs, 11, "10 · Choix final", "Pourquoi le SVM RBF est-il le modèle retenu ?")
+    kpi(slide, 0.55, 1.5, 2.92, 1.28, pct(SV["cv_macro_f1"]), "F1 MACRO — VALIDATION", f"KNN : {pct(KN['cv_macro_f1'])}", CORAL, 25.5)
+    kpi(slide, 3.64, 1.5, 2.92, 1.28, pct(SV["accuracy"]), "ACCURACY — TEST", f"KNN : {pct(KN['accuracy'])}", TEAL, 25.5)
+    kpi(slide, 6.73, 1.5, 2.92, 1.28, pct(SV["par_classe"]["bras_leves"]["rappel"]), "RAPPEL BRAS LEVÉS", f"KNN : {pct(KN['par_classe']['bras_leves']['rappel'])}", GOLD, 25.5)
+    kpi(slide, 9.82, 1.5, 2.96, 1.28, "78 / 43", "IMAGES / VIDÉOS DE TEST", "aucune vidéo vue à l'entraînement", INK, 24)
+    # tableau comparatif
+    rect(slide, 0.55, 3.0, 5.95, 3.12, WHITE, line=GRID, radius=True)
+    text(slide, "COMPARAISON DES CLASSES", 0.8, 3.17, 4.5, 0.24, size=8.8, ink=CORAL, bold=True)
+    headers = ["Indicateur", "KNN", "SVM", "Écart"]
+    col_x = [0.82, 3.13, 4.25, 5.1]
+    col_w = [2.25, 0.95, 0.8, 1.05]
+    for j, head in enumerate(headers):
+        text(slide, head, col_x[j], 3.5, col_w[j], 0.24, size=9.0, ink=MUTED, bold=True, align=PP_ALIGN.CENTER if j else PP_ALIGN.LEFT)
+    kr, sr = KN["par_classe"], SV["par_classe"]
+    rows_data = [
+        ("Debout (rappel)", pct(kr["debout"]["rappel"]), pct(sr["debout"]["rappel"]), "="),
+        ("Assis (rappel)", pct(kr["assis"]["rappel"]), pct(sr["assis"]["rappel"]), "="),
+        ("Bras levés (rappel)", pct(kr["bras_leves"]["rappel"]), pct(sr["bras_leves"]["rappel"]), f"+{fr((sr['bras_leves']['rappel'] - kr['bras_leves']['rappel']) * 100, 1)} pts"),
+        ("F1 macro", pct(KN["macro_f1"]), pct(SV["macro_f1"]), f"+{fr((SV['macro_f1'] - KN['macro_f1']) * 100, 1)} pts"),
+        ("Accuracy", pct(KN["accuracy"]), pct(SV["accuracy"]), f"+{fr((SV['accuracy'] - KN['accuracy']) * 100, 1)} pts"),
+    ]
+    for i, row in enumerate(rows_data):
+        y = 3.86 + i * 0.42
+        if i % 2 == 0:
+            rect(slide, 0.72, y - 0.04, 5.6, 0.36, "F7F2E9", radius=True)
+        for j, value in enumerate(row):
+            text(slide, value, col_x[j], y, col_w[j], 0.24, size=9.8, ink=INK if j < 3 else TEAL,
+                 bold=(j == 2) or (j == 0), align=PP_ALIGN.CENTER if j else PP_ALIGN.LEFT)
+    # décision
+    rect(slide, 6.75, 3.0, 6.03, 3.12, PALE_PEACH, line="F2D5C3", radius=True)
+    text(slide, "DÉCISION ARGUMENTÉE", 7.02, 3.17, 4.5, 0.24, size=8.8, ink=CORAL, bold=True)
+    bullets(slide, [
+        "**Critère fixé avant le test** : F1 macro en validation croisée. Le SVM gagne : 68,2 % contre 64,2 %.",
+        "**Le test confirme** : accuracy 73,1 % contre 66,7 %, F1 macro 71,8 % contre 66,2 %.",
+        "**Le gain vient des Bras levés** : rappel 85,7 % contre 67,9 % ; debout et assis sont identiques.",
+        f"**Réserve** : IC 95 % qui se recouvrent (SVM {pct(SV['accuracy_ic95'][0])}–{pct(SV['accuracy_ic95'][1])} ; KNN {pct(KN['accuracy_ic95'][0])}–{pct(KN['accuracy_ic95'][1])}) et 78 images de test.",
+    ], 7.02, 3.55, 5.48, 2.32, size=10.15, gap=6, bullet_color=CORAL)
+    text(slide, "Le SVM est le meilleur compromis mesuré sur ce jeu ; le KNN reste utile comme contrôle de robustesse du choix.", 0.6, 6.45, 12.0, 0.4, size=10.6, ink=INK, bold=True, align=PP_ALIGN.CENTER)
+    notes(slide, "Pourquoi retenir le SVM plutôt que le KNN ? Le critère a été fixé avant de regarder le test : c'est le F1 macro moyen en validation croisée groupée. Le SVM gagne avec 68,2 % contre 64,2 %. Sur le test, il confirme : 73,1 % d'accuracy et 71,8 % de F1 macro contre 66,7 % et 66,2 % pour le KNN. Le gain vient presque entièrement des bras levés, avec 85,7 % de rappel contre 67,9 % ; debout et assis sont identiques. Il faut rester prudent : les intervalles de confiance se recouvrent et le test ne comporte que 78 images. Le choix est argumenté et cohérent, pas statistiquement décisif. KNN reste utile pour vérifier la robustesse.")
+
+    # 12 — temps réel
+    slide = base9(prs, 12, "11 · Temps réel", "De la trame à la posture, en boucle")
     flow = [
         ("1", "Capture", "Webcam 960 × 720\nou vidéo"),
         ("2", "MediaPipe", "33 points 3D\nCPU · mode suivi"),
@@ -242,8 +350,8 @@ def build() -> Path:
     text(slide, "Même session utilisée par l'interface Streamlit et le script OpenCV (`app/posture_app.py`).", 6.86, 6.5, 5.8, 0.22, size=8.8, ink=MUTED, align=PP_ALIGN.CENTER)
     notes(slide, "La session temps réel enchaîne la capture, MediaPipe en mode suivi, la normalisation, le filtre One Euro, le SVM et l'affichage. Sur notre vidéo de démonstration, nous observons environ 33 images par seconde sur CPU. Le script webcam utilise OpenCV et affiche le squelette, la posture et les FPS. L'interface Streamlit rappelle la même session pour les images, les vidéos et les photos de webcam.")
 
-    # 10 — interface & reproductibilité
-    slide = base9(prs, 10, "09 · Application", "Un démonstrateur, des mesures, du code")
+    # 13 — interface & reproductibilité
+    slide = base9(prs, 13, "12 · Application", "Un démonstrateur, des mesures, du code")
     rect(slide, 0.55, 1.5, 6.0, 4.95, PALE_TEAL, line="CBE2E1", radius=True)
     text(slide, "APPLICATION STREAMLIT", 0.82, 1.7, 3.4, 0.25, size=9.2, ink=TEAL, bold=True)
     bullets(slide, [
@@ -272,8 +380,8 @@ def build() -> Path:
     text(slide, "Tout est reproductible : données, features, modèles, métriques, figures et documents.", 7.05, 5.65, 5.45, 0.45, size=11.2, ink=INK, bold=True, line=1.0)
     notes(slide, "L'application Streamlit rend le système utilisable sans ligne de commande. Les quatre onglets vont de la reconnaissance à la méthode, en passant par les données, les modèles et le lissage. Le projet contient 16 tests unitaires, les features, les modèles entraînés et tous les scripts de reproduction ; les vidéos sources MPII ne sont pas versionnées mais sont restaurées par le script de préparation.")
 
-    # 11 — limites
-    slide = base9(prs, 11, "10 · Limites & éthique", "Ce que le score ne dit pas")
+    # 14 — limites
+    slide = base9(prs, 14, "13 · Limites & éthique", "Ce que le score ne dit pas")
     cards = [
         ("DONNÉES", GOLD, "78 images de test, étiquettes issues d'activités MPII, classe « bras levés » par règle géométrique.", "Piste : annotation manuelle multi-annotateurs et strates démographiques."),
         ("MODÈLE", CORAL, "Confusion assis/debout (7 erreurs dans chaque sens) ; confiance non calibrée ; features sans repère de sol.", "Piste : angles hanche-genou-cheville + ratios de hauteur."),
@@ -289,7 +397,7 @@ def build() -> Path:
     text(slide, "Une prédiction fausse peut venir de la détection, du cadrage, de l'étiquette ou du modèle : toujours afficher la confiance et garder l'humain dans la boucle.", 0.64, 6.57, 11.95, 0.28, size=11.0, ink=CORAL, bold=True, align=PP_ALIGN.CENTER)
     notes(slide, "Les limites sont autant techniques qu'éthiques. Le test est petit, la confusion assis-debout est réelle, et la confiance du SVM n'est pas calibrée. La classe bras levés est une règle géométrique, pas une vérité clinique. Enfin, toute captation réelle exige information, consentement et minimisation. Le système est une aide à la lecture, jamais un diagnostic.")
 
-    # 12 — conclusion
+    # 15 — conclusion
     slide = prs.slides.add_slide(prs.slide_layouts[6]); set_bg(slide, INK)
     text(slide, "CONCLUSION  ·  SUJET 9", 0.68, 0.58, 4.0, 0.25, size=9.5, ink="F4C7A8", bold=True)
     text(slide, "La posture,\nau-delà du squelette.", 0.62, 1.02, 8.0, 1.75, size=40, ink="FFF8EC", font="Georgia", bold=True, line=0.98)
@@ -318,4 +426,4 @@ def build() -> Path:
 
 
 if __name__ == "__main__":
-    print("Présentation Sujet 9 écrite :", build())
+    print("Présentation Sujet 9 (15 diapositives) écrite :", build())

@@ -47,7 +47,7 @@ cd Human-Pose-Estimation-with-OpenPose
 ### Option B — utiliser l'archive de la release
 
 Téléchargez l'archive :
-<https://github.com/Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose/releases/download/v2.0.0/PoseVision_Sujet9_Posture_v2.zip>,
+<https://github.com/Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose/releases/download/v2.1.0/PoseVision_Sujet9_Posture_v2.zip>,
 décompressez-la, puis ouvrez un terminal dans le dossier `PoseVision`.
 
 ### Vérifier que vous êtes au bon endroit
