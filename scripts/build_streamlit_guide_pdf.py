@@ -656,7 +656,7 @@ def page_16(doc: Document) -> None:
     add_bullets(doc, [
         "**Guide d’utilisation pas à pas** — `docs/GUIDE_UTILISATION.md` : installation, commandes, onglets, dépannage et reproduction de l’entraînement.",
         "**Glossaire technique** — `docs/Glossaire_Technique_Soutenance_15slides.pdf` : 116 termes définis avec renvois aux 15 diapositives.",
-        "**Rapport Sujet 9** — `rapport/Rapport_Sujet9_Posture.pdf` (21 pages) : méthode détaillée, protocole, résultats et limites.",
+        "**Rapport de projet** — `rapport/Rapport_Sujet9_Posture.pdf` (25 pages) : méthode détaillée, protocole, résultats et limites.",
         "**Soutenance** — `presentation/Soutenance_Sujet9_Posture.pptx` (15 diapositives) : les explications de choix de modèles et les résultats.",
         "**Code de l’application** — `app/posture_app.py` (interface) et `src/` (extraction, features, lissage, classifieurs).",
     ], size=9.0)

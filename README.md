@@ -45,11 +45,11 @@ Le SVM est retenu comme modèle par défaut ; le KNN reste sélectionnable dans 
 
 | Livrable | Emplacement |
 |---|---|
-| **Rapport Sujet 9 (21 pages, Word + PDF)** | [`rapport/Rapport_Sujet9_Posture.pdf`](rapport/Rapport_Sujet9_Posture.pdf) · [`.docx`](rapport/Rapport_Sujet9_Posture.docx) |
+| **Rapport de projet (25 pages, Word + PDF)** | [`rapport/Rapport_Sujet9_Posture.pdf`](rapport/Rapport_Sujet9_Posture.pdf) · [`.docx`](rapport/Rapport_Sujet9_Posture.docx) |
 | **Soutenance Sujet 9 (15 diapositives, notes incluses)** | [`presentation/Soutenance_Sujet9_Posture.pptx`](presentation/Soutenance_Sujet9_Posture.pptx) · [`.pdf`](presentation/Soutenance_Sujet9_Posture.pdf) |
 | **Glossaire technique (116 termes, 11 pages, PDF + Word)** | [`docs/Glossaire_Technique_Soutenance_15slides.pdf`](docs/Glossaire_Technique_Soutenance_15slides.pdf) · [`.docx`](docs/Glossaire_Technique_Soutenance_15slides.docx) · [`.md`](docs/Glossaire_Technique_Soutenance_15slides.md) |
 | **Guide pédagogique de la plateforme Streamlit (16 pages, PDF + Word)** | [`docs/Comprendre_Plateforme_Streamlit_PoseVision.pdf`](docs/Comprendre_Plateforme_Streamlit_PoseVision.pdf) · [`.docx`](docs/Comprendre_Plateforme_Streamlit_PoseVision.docx) |
-| Archive complète | [Release GitHub v2.3.0](https://github.com/Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose/releases/tag/v2.3.0) |
+| Archive complète | [Release GitHub v2.4.0](https://github.com/Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose/releases/tag/v2.4.0) |
 | Application Sujet 9 | [`app/posture_app.py`](app/posture_app.py) |
 | Script webcam | [`scripts/webcam_demo.py`](scripts/webcam_demo.py) · [`src/realtime.py`](src/realtime.py) |
 | Données et métriques | [`data/mpii/manifest.json`](data/mpii/manifest.json) · [`data/mpii/processed/`](data/mpii/processed/) · [`outputs/posture/`](outputs/posture/) |

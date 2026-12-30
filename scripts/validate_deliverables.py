@@ -84,10 +84,12 @@ def main() -> None:
     for path in (report9, deck9, pptx9):
         require(path.exists() and path.stat().st_size > 1000, f"présent (Sujet 9) : {path.relative_to(ROOT)}")
     doc9 = pymupdf.open(report9)
-    require(len(doc9) == 21, f"rapport Sujet 9 : {len(doc9)} pages (21 attendues)")
+    require(len(doc9) == 25, f"rapport Sujet 9 : {len(doc9)} pages (25 attendues)")
     text9 = "\n".join(p.get_text("text") for p in doc9)
-    for needle in ("73,1 %", "71,8 %", "MediaPipe Pose", "StratifiedGroupKFold", "One Euro", "MPII Human Pose", "33 points"):
+    for needle in ("73,1 %", "71,8 %", "MediaPipe Pose", "StratifiedGroupKFold", "One Euro", "MPII Human Pose", "33 points",
+                   "Validation, tests et reproductibilité", "Check-list avant une démonstration", "webcam physique reste à tester"):
         require(needle in text9, f"rapport Sujet 9 contient « {needle} »")
+    require("La reconnaissance temps réel est démontrée sur webcam et sur vidéo" not in text9, "rapport : formulation webcam corrigée")
     require("—" not in "\n".join(doc9[2].get_text("text").splitlines()[-3:]), "table des matières Sujet 9 résolue")
     doc9.close()
     deck9_pdf = pymupdf.open(deck9)

@@ -1,5 +1,5 @@
 {
-  "title": "PoseVision Posture — de la pose MediaPipe 3D à la reconnaissance de posture",
+  "title": "PoseVision Posture — rapport de projet : de la pose MediaPipe 3D à la reconnaissance de posture",
   "headings": [
     {
       "level": 1,
@@ -20,6 +20,10 @@
     {
       "level": 2,
       "text": "1.4 Contributions et périmètre"
+    },
+    {
+      "level": 2,
+      "text": "1.5 Démarche de projet et livrables"
     },
     {
       "level": 1,
@@ -123,31 +127,51 @@
     },
     {
       "level": 1,
-      "text": "7. Discussion, éthique et limites"
+      "text": "7. Validation, tests et reproductibilité"
     },
     {
       "level": 2,
-      "text": "7.1 Ce que le système sait faire"
+      "text": "7.1 Tests automatisés et essais de bout en bout"
     },
     {
       "level": 2,
-      "text": "7.2 Pourquoi « assis » et « debout » sont difficiles"
+      "text": "7.2 Ce qui est prouvé, ce qui reste à vérifier"
     },
     {
       "level": 2,
-      "text": "7.3 Qualité des données et évaluation"
+      "text": "7.3 Reproductibilité et documentation"
     },
     {
       "level": 2,
-      "text": "7.4 Éthique, vie privée et équité"
-    },
-    {
-      "level": 2,
-      "text": "7.5 Place d'OpenPose et de MediaPipe"
+      "text": "7.4 Check-list avant une démonstration"
     },
     {
       "level": 1,
-      "text": "8. Conclusion et perspectives"
+      "text": "8. Discussion, éthique et limites"
+    },
+    {
+      "level": 2,
+      "text": "8.1 Ce que le système sait faire"
+    },
+    {
+      "level": 2,
+      "text": "8.2 Pourquoi « assis » et « debout » sont difficiles"
+    },
+    {
+      "level": 2,
+      "text": "8.3 Qualité des données et évaluation"
+    },
+    {
+      "level": 2,
+      "text": "8.4 Éthique, vie privée et équité"
+    },
+    {
+      "level": 2,
+      "text": "8.5 Place d'OpenPose et de MediaPipe"
+    },
+    {
+      "level": 1,
+      "text": "9. Conclusion et perspectives"
     },
     {
       "level": 1,
@@ -194,6 +218,10 @@
     {
       "number": 6,
       "caption": "Projection PCA des configurations géométriques : les bras levés se séparent visuellement mieux que le couple debout/assis."
+    },
+    {
+      "number": 7,
+      "caption": "Interface Streamlit en fonctionnement : bandeau de présentation, barre latérale de réglages, quatre onglets et résultat pour l'exemple « Assis ». La classe de référence et la prédiction affichée coïncident sur cet exemple de validation."
     }
   ],
   "tables": [
@@ -203,44 +231,52 @@
     },
     {
       "number": 2,
-      "caption": "Composition du sous-ensemble MPII sélectionné."
+      "caption": "Principaux livrables du projet et pièces justificatives."
     },
     {
       "number": 3,
-      "caption": "Détection MediaPipe Pose par split et par classe."
+      "caption": "Composition du sous-ensemble MPII sélectionné."
     },
     {
       "number": 4,
-      "caption": "Effet du filtre One Euro sur une séquence MPII perturbée (60 trames)."
+      "caption": "Détection MediaPipe Pose par split et par classe."
     },
     {
       "number": 5,
-      "caption": "Meilleurs hyperparamètres et dimensions après validation croisée groupée."
+      "caption": "Effet du filtre One Euro sur une séquence MPII perturbée (60 trames)."
     },
     {
       "number": 6,
-      "caption": "Résultats des modèles sur les 78 images de test (43 vidéos jamais vues)."
+      "caption": "Meilleurs hyperparamètres et dimensions après validation croisée groupée."
     },
     {
       "number": 7,
-      "caption": "Métriques par classe du SVM sur le test."
+      "caption": "Résultats des modèles sur les 78 images de test (43 vidéos jamais vues)."
     },
     {
       "number": 8,
-      "caption": "Prédictions sur la vidéo de démonstration (72 trames, 3 postures sources)."
+      "caption": "Métriques par classe du SVM sur le test."
     },
     {
       "number": 9,
-      "caption": "Liste des 33 points MediaPipe Pose utilisés dans les features."
+      "caption": "Prédictions sur la vidéo de démonstration (72 trames, 3 postures sources)."
     },
     {
       "number": 10,
+      "caption": "Synthèse des vérifications réalisées sur le poste de développement."
+    },
+    {
+      "number": 11,
+      "caption": "Liste des 33 points MediaPipe Pose utilisés dans les features."
+    },
+    {
+      "number": 12,
       "caption": "Synthèse complète des modèles évalués."
     }
   ],
   "counts": {
-    "headings": 42,
-    "figures": 6,
-    "tables": 10
+    "headings": 48,
+    "figures": 7,
+    "tables": 12
   }
 }

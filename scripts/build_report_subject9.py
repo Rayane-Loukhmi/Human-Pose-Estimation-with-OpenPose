@@ -37,7 +37,7 @@ from build_report import (  # noqa: E402
 from src.pose_mediapipe import LANDMARK_NAMES, LANDMARK_NAMES_EN  # noqa: E402
 
 CFG = json.loads((ROOT / "project_config.json").read_text(encoding="utf-8"))
-SUBJECT_TITLE = "PoseVision Posture — de la pose MediaPipe 3D à la reconnaissance de posture"
+SUBJECT_TITLE = "PoseVision Posture — rapport de projet : de la pose MediaPipe 3D à la reconnaissance de posture"
 METRICS = json.loads((ROOT / "outputs" / "posture" / "metrics.json").read_text(encoding="utf-8"))
 TEMPORAL = json.loads((ROOT / "outputs" / "posture" / "temporal_filter.json").read_text(encoding="utf-8"))
 EXTRACTION = json.loads((ROOT / "outputs" / "posture" / "extraction_summary.json").read_text(encoding="utf-8"))
@@ -114,7 +114,7 @@ def cover9(front: Document) -> None:
     p = front.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_after = Pt(2)
     r = p.add_run(CFG["date"]); set_run_font(r, "Calibri", 10, MUTED)
     p = front.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("Document académique  ·  usage non commercial  ·  version 2 — Sujet 9"); set_run_font(r, "Calibri", 8.5, MUTED, italic=True)
+    r = p.add_run("Document académique  ·  usage non commercial  ·  édition de projet — décembre 2026"); set_run_font(r, "Calibri", 8.5, MUTED, italic=True)
     front.add_page_break()
 
 
@@ -144,7 +144,7 @@ def abstract9(front: Document) -> None:
     paragraphs = [
         "**Objectif.** Ce rapport répond au **sujet 9** : estimer la pose humaine avec OpenPose puis reconnaître une posture en temps réel. La chaîne demandée est mise en œuvre : prétraitement vidéo avec lissage temporel, extraction de **33 points clés 3D par MediaPipe Pose (BlazePose)** sur CPU, apprentissage d'un classifieur **KNN ou SVM** sur la configuration géométrique, puis reconnaissance via webcam.",
         "**Données et méthode.** Un sous-ensemble équilibré de **MPII Human Pose** est construit : 360 images d'entraînement et 90 images de test, réparties par vidéos sources disjointes. Trois classes sont étudiées : **debout**, **assis** et **bras levés**. Après extraction MediaPipe, 413 images contiennent une pose exploitable. Les features sont les coordonnées monde des 33 points, centrées sur le bassin et normalisées par la longueur du tronc.",
-        f"**Résultats.** Le SVM RBF obtient **{svm['accuracy'] * 100:.1f} %** d'accuracy et **{svm['macro_f1'] * 100:.1f} %** de F1 macro sur les {svm['n_test']} images de test ; le KNN atteint {knn['accuracy'] * 100:.1f} % d'accuracy. Le lissage One Euro réduit le sautillement moyen des points de **{TEMPORAL['jitter']['reduction_pct']:.1f} %** sur une séquence MPII perturbée et supprime les changements de classe observés. La reconnaissance temps réel est démontrée sur webcam et sur vidéo.",
+        f"**Résultats.** Le SVM RBF obtient **{svm['accuracy'] * 100:.1f} %** d'accuracy et **{svm['macro_f1'] * 100:.1f} %** de F1 macro sur les {svm['n_test']} images de test ; le KNN atteint {knn['accuracy'] * 100:.1f} % d'accuracy. Le lissage One Euro réduit le sautillement moyen des points de **{TEMPORAL['jitter']['reduction_pct']:.1f} %** sur une séquence MPII perturbée et supprime les changements de classe observés. La boucle temps réel est implémentée pour la webcam et validée de bout en bout sur une vidéo de démonstration ; la webcam physique reste à tester sur le poste cible.",
         "**Limites.** Les classes proviennent d'activités MPII et d'une règle géométrique pour les bras levés ; la confusion principale est **assis / debout**. L'évaluation porte sur des images fixes et non sur des vidéos réelles annotées. Le système est une aide à la lecture, sans usage médical.",
     ]
     for text in paragraphs:
@@ -175,7 +175,7 @@ def section_intro(r: Report) -> None:
             ["Phase", "Réalisation", "Code / artefacts"], grid, [3.5, 8.0, 4.5], font_size=8.3, first_col_bold=True)
     r.h2("1.3 Ce qui change par rapport à la version OpenPose")
     r.p("La version 1 (rapport OpenPose BODY_25, 35 pages) reste disponible comme **complément méthodologique**. Elle montrait l'inférence Caffe via OpenCV DNN, le décodage des Part Affinity Fields, l'évaluation PCK/OKS et une architecture Big Data. La version 2 ajoute les éléments exigés par le sujet : MediaPipe Pose et ses 33 points 3D, un jeu MPII étiqueté, deux classifieurs entraînés et évalués, un filtrage temporel mesuré, une application et une démonstration webcam.")
-    r.p("OpenPose et MediaPipe n'occupent pas le même rôle. OpenPose reste la référence de l'énoncé et un moteur d'estimation de pose bottom-up étudié dans la version 1 ; MediaPipe fournit les caractéristiques 3D utilisées par le classifieur de posture. Cette complémentarité est explicitée au chapitre 7.")
+    r.p("OpenPose et MediaPipe n'occupent pas le même rôle. OpenPose reste la référence de l'énoncé et un moteur d'estimation de pose bottom-up étudié dans la version 1 ; MediaPipe fournit les caractéristiques 3D utilisées par le classifieur de posture. Cette complémentarité est explicitée au chapitre 8.")
     r.h2("1.4 Contributions et périmètre")
     r.bullets([
         "**Jeu MPII documenté et reproductible** : 450 images, trois classes équilibrées, vidéos disjointes entre train et test, traçabilité des sources.",
@@ -185,6 +185,21 @@ def section_intro(r: Report) -> None:
         "**Reconnaissance temps réel** : script webcam OpenCV et interface Streamlit en français.",
     ])
     r.p("Le périmètre reste celui d'un projet académique : trois classes de posture, images et vidéos courtes, CPU, pas de suivi d'identité, pas de 3D de scène, pas de diagnostic médical. Les résultats ne sont pas comparés aux leaders de MPII, car la tâche est différente (classification de posture, pas estimation de pose).")
+    r.h2("1.5 Démarche de projet et livrables")
+    r.p("Le travail a été conduit par étapes : cadrage du sujet et de la chaîne attendue, constitution du sous-ensemble MPII, extraction MediaPipe et normalisation géométrique, comparaison des classifieurs KNN et SVM, intégration de la session temps réel, puis documentation et validation. Chaque étape produit un artefact relisible : un script, des données dérivées, un modèle `.joblib`, un fichier de métriques ou un document. Les chiffres du rapport sont générés par ces scripts ; ils ne sont pas recopiés à la main.")
+    r.table("Principaux livrables du projet et pièces justificatives.",
+            ["Livrable", "Contenu", "Emplacement"],
+            [
+                ["Code et modèles", "Extraction, features, lissage, session temps réel, classifieurs SVM/KNN sauvegardés.", "`src/`, `app/`, `models/`, `scripts/`"],
+                ["Données préparées", "Sélection MPII, 450 images, 413 poses extraites, 99 features par pose, manifeste et sources.", "`data/mpii/` et `outputs/posture/`"],
+                ["Résultats et figures", "Métriques, matrices de confusion, projection PCA, courbes de lissage, vidéo de démonstration.", "`outputs/posture/`, `outputs/videos/`"],
+                ["Rapport de projet", "Ce document : contexte, méthode, résultats, validation, discussion, annexes.", "`rapport/Rapport_Sujet9_Posture.pdf`"],
+                ["Soutenance", "15 diapositives avec notes de présentation et version PDF.", "`presentation/Soutenance_Sujet9_Posture.pptx`"],
+                ["Guides et glossaire", "Guide d'utilisation pas à pas, guide pédagogique de l'interface (16 pages), glossaire de 116 termes.", "`docs/` — README à la racine"],
+                ["Diffusion", "Dépôt GitHub, release v2.4.0, archive complète (hors images MPII brutes et poids OpenPose).", "Dépôt `Rayane-Loukhmi/Human-Pose-Estimation-with-OpenPose`"],
+            ], [3.0, 8.5, 5.5], font_size=8.25, first_col_bold=True,
+            source="Sources : scripts de préparation, d'extraction et d'évaluation ; documentation du dépôt ; release v2.4.0.")
+    r.callout("Règle de traçabilité", "Chaque nombre présenté dans ce rapport est relié à un fichier de résultats ou à un script du dépôt. Les variantes de comptage (images sélectionnées, images détectées, images d'entraînement, images de test) sont toujours nommées pour éviter les ambiguïtés.", kind="teal")
 
 
 def section_data(r: Report) -> None:
@@ -247,7 +262,7 @@ def section_preprocessing(r: Report) -> None:
             [
                 ["Saut moyen des points (×100)", fr(jit["raw_mean"] * 100, 2), fr(jit["filtered_mean"] * 100, 2), f"−{fr(jit['reduction_pct'], 1)} %"],
                 ["Saut médian des points (×100)", fr(jit["raw_median"] * 100, 2), fr(jit["filtered_median"] * 100, 2), "Distribution resserrée"],
-                ["Bons changements de classe", f"{st['raw_switches']} (sur 60 trames)", f"{st['smooth_switches']}", "Stabilité améliorée"],
+                ["Changements de classe", f"{st['raw_switches']} (sur 60 trames)", f"{st['smooth_switches']}", "Stabilité améliorée"],
                 ["Classe majoritaire", "Debout (59/60)", "Debout (60/60)", "Aucune perte de classe"],
             ], [5.4, 3.6, 3.8, 3.8], font_size=8.6, first_col_bold=True,
             source="Source : outputs/posture/temporal_filter.json. Séquence synthétique : les perturbations sont contrôlées, pas issues d'une caméra réelle.")
@@ -300,7 +315,7 @@ def section_learning(r: Report) -> None:
                 ["**SVM RBF (C = 10, γ = 0,001)**", f"**{pct(svm['accuracy'])}**", f"**{pct(svm['accuracy_ic95'][0])} – {pct(svm['accuracy_ic95'][1])}**", f"**{pct(svm['balanced_accuracy'])}**", f"**{pct(svm['macro_f1'])}**"],
             ], [4.6, 2.6, 3.7, 3.4, 2.3], font_size=8.6, align_center=True, first_col_bold=False,
             source="Source : outputs/posture/metrics.json ; intervalles bootstrap percentile au niveau image, 5 000 tirages.")
-    r.p(f"Le SVM obtient **{pct(svm['accuracy'])}** d'accuracy (IC 95 % : {pct(svm['accuracy_ic95'][0])}–{pct(svm['accuracy_ic95'][1])}) et **{pct(svm['macro_f1'])}** de F1 macro, contre {pct(knn['accuracy'])} et {pct(knn['macro_f1'])} pour le KNN. Le SVM est donc retenu comme modèle par défaut dans l'application ; le KNN reste sélectionnable pour la démonstration et l'analyse comparative. L'intervalle de confiance large (55 à 86 %) rappelle que 78 images de test ne permettent pas de classer précisément les deux modèles.")
+    r.p(f"Le SVM obtient **{pct(svm['accuracy'])}** d'accuracy (IC 95 % : {pct(svm['accuracy_ic95'][0])}–{pct(svm['accuracy_ic95'][1])}) et **{pct(svm['macro_f1'])}** de F1 macro, contre {pct(knn['accuracy'])} et {pct(knn['macro_f1'])} pour le KNN. Le SVM est donc retenu comme modèle par défaut dans l'application ; le KNN reste sélectionnable pour la démonstration et l'analyse comparative. Les intervalles de confiance de l'accuracy se recouvrent en partie (SVM : {pct(svm['accuracy_ic95'][0])}–{pct(svm['accuracy_ic95'][1])} ; KNN : {pct(knn['accuracy_ic95'][0])}–{pct(knn['accuracy_ic95'][1])}) : avec 78 images de test, les deux modèles ne sont pas départagés avec une certitude statistique forte, même si le SVM est meilleur sur tous les indicateurs.")
     r.figure(str(ROOT / "outputs" / "posture" / "model_comparison.png"), "Comparaison de l'accuracy, du balanced accuracy et du F1 macro sur le test.", width=13.4,
              source="Source : outputs/posture/model_comparison.csv ; baseline = classe majoritaire.")
     r.figure(str(ROOT / "outputs" / "posture" / "confusion_matrices.png"), "Matrices de confusion KNN et SVM sur le test. Chaque cellule donne l'effectif et le pourcentage ligne.", width=15.2,
@@ -333,8 +348,12 @@ def section_realtime(r: Report) -> None:
     )
     r.h2("6.2 Application Streamlit")
     r.p("L'application `app/posture_app.py` comporte quatre onglets. **Reconnaissance de posture** accepte un exemple MPII, une image téléversée, une photo de webcam ou une vidéo, puis affiche le squelette, la classe, les probabilités et les angles géométriques. **Données & modèles** présente les métriques, matrices et figures. **Lissage & temps réel** détaille le filtre et la vidéo de démonstration. **Méthode & OpenPose** rappelle les quatre phases et la place de la version 1. La webcam de Streamlit fournit une photo ; pour un flux continu, le script OpenCV est recommandé.")
+    r.figure(str(ROOT / "outputs" / "screenshots" / "streamlit" / "01_accueil.png"),
+             "Interface Streamlit en fonctionnement : bandeau de présentation, barre latérale de réglages, quatre onglets et résultat pour l'exemple « Assis ». La classe de référence et la prédiction affichée coïncident sur cet exemple de validation.",
+             width=15.2,
+             source="Source : capture réelle de l'application locale, onglet Reconnaissance de posture ; exemple MPII 027598303.jpg. Guide dédié : docs/Comprendre_Plateforme_Streamlit_PoseVision.pdf.")
     r.h2("6.3 Test sur la vidéo de démonstration")
-    r.p("Une vidéo de 72 trames (20 images/s) a été générée à partir de trois images MPII correctement classées — une debout, une assise, une avec les bras levés — avec un léger zoom. Elle sert de test de bout en bout de la chaîne MediaPipe + One Euro + SVM, sans prétendre à une évaluation vidéo réelle. Le script temps réel a traité la vidéo à environ **33 images par seconde sur CPU**.")
+    r.p(f"Une vidéo de 72 trames (20 images/s) a été générée à partir de trois images MPII correctement classées — une debout, une assise, une avec les bras levés — avec un léger zoom. Elle sert de test de bout en bout de la chaîne MediaPipe + One Euro + SVM, sans prétendre à une évaluation vidéo réelle. Le débit mesuré sur la vidéo de démonstration est d'environ **{DEMO['smooth']['fps_moyen']:.0f} images par seconde avec lissage** ({DEMO['raw']['fps_moyen']:.0f} sans), sur CPU.")
     robust = DEMO.get("smooth", {}); rawv = DEMO.get("raw", {})
     counts_s = robust.get("counts", {}); counts_r = rawv.get("counts", {})
     r.table("Prédictions sur la vidéo de démonstration (72 trames, 3 postures sources).",
@@ -346,26 +365,66 @@ def section_realtime(r: Report) -> None:
     r.callout("Webcam et vie privée", "Le script ouvre la caméra localement et n'envoie aucune image sur Internet. L'utilisateur doit néanmoins informer les personnes filmées, obtenir leur consentement lorsque nécessaire et ne pas conserver les vidéos au-delà de la finalité prévue.")
 
 
+def section_validation(r: Report) -> None:
+    r.h1("7. Validation, tests et reproductibilité")
+    r.lead("Un système de vision n'est exploitable que si l'on peut montrer ce qui a été vérifié. Cette section distingue les tests automatisés, l'essai de bout en bout sur vidéo et les vérifications qui restent à faire.")
+    r.h2("7.1 Tests automatisés et essais de bout en bout")
+    r.p("Le dépôt contient **16 tests unitaires** exécutés avec `unittest` : **9** portent sur le socle OpenPose BODY_25 de la version 1 et **7** sur la chaîne Sujet 9. Ces derniers vérifient l'invariance de la normalisation par translation et changement d'échelle, la géométrie des bras levés, le rejet d'une forme invalide, la réduction du sautillement par One Euro, le suivi d'un échelon, le vote majoritaire et le fonctionnement conjoint MediaPipe + classifieur sur une image. Les tests OpenPose couvrent les définitions BODY_25, les angles, le pic sous-pixel, l'intégration des PAF, les métriques et l'inférence sur image de référence ; ce dernier est ignoré lorsque les poids OpenPose ne sont pas téléchargés.")
+    r.p("Les tests sont complétés par des essais d'intégration : l'application Streamlit a été chargée avec `streamlit.testing.v1.AppTest` — **aucune exception, quatre onglets présents** — et l'interface a été capturée dans un navigateur puis vérifiée visuellement. Le serveur local répond sur l'endpoint de santé. Le script `webcam_demo.py`, lancé sans fenêtre sur la vidéo de démonstration, a traité **72 trames** et produit des prédictions cohérentes avec l'ordre attendu.")
+    r.table("Synthèse des vérifications réalisées sur le poste de développement.",
+            ["Niveau", "Ce qui a été vérifié", "Résultat"],
+            [
+                ["Tests unitaires", "16 tests : 9 OpenPose, 7 Sujet 9 ; commande `py -3.12 -m unittest discover -s tests -v`.", "16 tests OK. Le test du moteur OpenPose est ignoré si ses poids ne sont pas présents."],
+                ["Application Streamlit", "Chargement de l'application, quatre onglets, composants et téléchargements.", "0 exception ; 4 onglets ; lancement local et captures réelles."],
+                ["Service local", "Endpoint de santé Streamlit et page d'accueil.", "HTTP 200 ; application accessible dans le navigateur."],
+                ["Temps réel sur vidéo", "`webcam_demo.py --source outputs/videos/demo_posture.mp4 --no-display`.", "72 trames traitées ; sortie et compteurs cohérents ; environ 30 images/s avec lissage."],
+                ["Webcam physique", "Ouverture d'une caméra et flux continu sur le poste cible.", "Non testée : le script est validé sur fichier vidéo."],
+                ["Vidéo réelle annotée", "Précision temporelle sur des transitions réelles.", "Non évaluée ; le test de posture porte sur des images fixes."],
+            ], [3.0, 8.0, 5.5], font_size=8.1, first_col_bold=True)
+    r.h2("7.2 Ce qui est prouvé, ce qui reste à vérifier")
+    r.bullets([
+        "**Prouvé** : la chaîne de traitement est reproductible ; les métriques KNN/SVM sont calculées sur un test séparé par vidéos ; le filtre One Euro réduit le sautillement sur la séquence contrôlée ; les quatre onglets de l'interface fonctionnent.",
+        "**Non prouvé** : la qualité sur une webcam réelle (éclairage, angle, distance, résolution), la précision sur des séquences vidéo annotées, la calibration des probabilités et l'équité entre groupes démographiques. Ces points ne sont pas « oubliés » : ils délimitent la portée des conclusions.",
+    ])
+    r.h2("7.3 Reproductibilité et documentation")
+    r.p("L'environnement est figé dans `requirements-sujet9.txt` (Python 3.12, MediaPipe 0.10.21, scikit-learn 1.6.1, Streamlit 1.42.0, NumPy 1.26.4, pyarrow 18.1.0). Les scripts de préparation et d'entraînement sont déterministes (hachage SHA-256 pour la sélection, `random_state=42`) ; l'extraction, les features, les modèles, les métriques et la vidéo de démonstration sont versionnés. Le rapport et la soutenance sont générés par des scripts, et la pagination est résolue automatiquement.")
+    r.bullets([
+        "**Guide d'utilisation** (`docs/GUIDE_UTILISATION.md`) : installation, lancement, onglets, webcam, dépannage et reproduction de l'entraînement.",
+        "**Guide pédagogique de la plateforme Streamlit** (16 pages, `docs/Comprendre_Plateforme_Streamlit_PoseVision.pdf`) : chaque réglage, chaque carte et chaque graphique expliqués avec captures réelles.",
+        "**Glossaire technique** (116 termes, `docs/Glossaire_Technique_Soutenance_15slides.pdf`) et **soutenance** (15 diapositives, notes incluses) pour la présentation orale.",
+        "**Contrôle des livrables** : `scripts/validate_deliverables.py` vérifie la présence, le nombre de pages, la cohérence des chiffres clés et l'exclusion des images MPII brutes et des poids OpenPose.",
+    ])
+    r.callout("Utilité de cette section pour le jury", "Elle permet de répondre à trois questions distinctes : « Est-ce que le code fonctionne ? » (tests et application), « Est-ce que le modèle est bon ? » (protocole et métriques du chapitre 5) et « Qu'est-ce qui n'est pas encore démontré ? » (webcam physique, vidéos réelles, équité).", kind="teal")
+    r.h2("7.4 Check-list avant une démonstration")
+    r.bullets([
+        "**Vérifier l'environnement** : `py -3.12 --version` doit répondre 3.12, et `py -3.12 -m unittest discover -s tests -v` doit afficher les 16 tests attendus.",
+        "**Lancer l'interface** : `py -3.12 -m streamlit run app/posture_app.py`, puis ouvrir l'adresse locale et vérifier que l'onglet « Reconnaissance de posture » affiche bien l'exemple par défaut.",
+        "**Préparer la démonstration sans caméra** : `py -3.12 scripts/webcam_demo.py --source outputs/videos/demo_posture.mp4` ; garder les commandes de lancement visibles pour le jury.",
+        "**Prévoir une image de secours** : JPG ou PNG d'une seule personne, cadrée du corps entier ; si aucune pose n'est détectée, baisser le seuil de détection à 0,35–0,45.",
+        "**Annoncer les limites** : prédiction assistée, pas de diagnostic, pas de webcam physique testée. Informer les personnes filmées et recueillir leur consentement le cas échéant.",
+    ])
+
+
 def section_discussion(r: Report) -> None:
-    r.h1("7. Discussion, éthique et limites")
+    r.h1("8. Discussion, éthique et limites")
     r.lead("Le système répond aux quatre phases du sujet 9, mais un résultat de classification n'est pas une vérité sur la posture d'une personne. Ce chapitre distingue ce qui est démontré, ce qui reste fragile et ce qui relève de la responsabilité de l'ingénieur.")
     svm = METRICS["metrics"]["svm"]
-    r.h2("7.1 Ce que le système sait faire")
-    r.p(f"Le système extrait 33 points 3D sur CPU en environ {EXTRACTION['latency_ms']['mediane']:.0f} ms par image, distingue correctement les bras levés avec un rappel de {svm['par_classe']['bras_leves']['rappel'] * 100:.0f} %, et classe globalement les trois postures avec {svm['accuracy'] * 100:.1f} % d'accuracy sur 78 images de test issues de vidéos disjointes. Le filtre One Euro améliore la stabilité temporelle et le script webcam atteint environ 33 images/s sur la vidéo de démonstration. Ces éléments couvrent les quatre phases demandées et fournissent un démonstrateur complet.")
-    r.h2("7.2 Pourquoi « assis » et « debout » sont difficiles")
+    r.h2("8.1 Ce que le système sait faire")
+    r.p(f"Le système extrait 33 points 3D sur CPU en environ {EXTRACTION['latency_ms']['mediane']:.0f} ms par image, distingue correctement les bras levés avec un rappel de {svm['par_classe']['bras_leves']['rappel'] * 100:.0f} %, et classe globalement les trois postures avec {svm['accuracy'] * 100:.1f} % d'accuracy sur 78 images de test issues de vidéos disjointes. Le filtre One Euro améliore la stabilité temporelle et le script temps réel atteint environ {DEMO['smooth']['fps_moyen']:.0f} images/s avec lissage sur la vidéo de démonstration. Ces éléments couvrent les quatre phases demandées et fournissent un démonstrateur complet.")
+    r.h2("8.2 Pourquoi « assis » et « debout » sont difficiles")
     r.p("La différence entre debout et assis ne se lit pas seulement dans les coordonnées relatives du squelette : elle dépend de la position des hanches et des genoux par rapport au sol et à l'appui. Or MediaPipe fournit des points monde normalisés sans repère de sol, et notre normalisation par la longueur du tronc supprime l'échelle absolue. De plus, les étiquettes MPII décrivent l'activité de l'image, pas une posture annotée par un expert. Pour améliorer cette séparation, plusieurs pistes sont possibles : ajouter des features d'angles hanche-genou-cheville et des ratios de hauteur non normalisés, utiliser les points image en plus des points monde, ou réentraîner sur des images de webcam annotées manuellement.")
-    r.h2("7.3 Qualité des données et évaluation")
+    r.h2("8.3 Qualité des données et évaluation")
     r.p("Le jeu de test est petit (78 images) et les intervalles de confiance sont larges. L'évaluation est réalisée sur des images fixes, pas sur des séquences vidéo annotées : le test de la vidéo de démonstration vérifie l'intégration, pas la précision temporelle. Les classes sont déséquilibrées après extraction (22 assis contre 28 pour les autres), ce qui est pris en compte par le F1 macro mais limite la puissance statistique. Enfin, la classe « bras levés » est construite par une règle géométrique sur les points MPII, ce qui introduit un biais de définition.")
-    r.h2("7.4 Éthique, vie privée et équité")
+    r.h2("8.4 Éthique, vie privée et équité")
     r.p("La pose est une donnée biométrique au sens large : elle peut révéler une activité, une démarche ou une condition physique. Le projet ne fait ni identification, ni diagnostic, ni décision automatisée. Pour un usage réel, il faut : informer les personnes, obtenir un consentement valable, limiter la conservation, sécuriser les enregistrements et permettre l'effacement. Le RGPD [7] et le cadre NIST AI RMF [8] fournissent des repères. Les biais démographiques n'ont pas été mesurés : MPII n'est pas un échantillon équilibré et MediaPipe peut échouer différemment selon la morphologie, la couleur de peau, les vêtements ou le voilement. Toute mise en production devrait inclure une évaluation stratifiée et une revue humaine.")
-    r.h2("7.5 Place d'OpenPose et de MediaPipe")
+    r.h2("8.5 Place d'OpenPose et de MediaPipe")
     r.p("OpenPose BODY_25, étudié dans la version 1, reste une référence importante pour comprendre les Part Affinity Fields, l'appariement biparti et le multi-personnes. MediaPipe Pose a été choisi pour la version 2 parce qu'il fournit directement 33 points 3D compatibles avec le sujet 9 et qu'il fonctionne sur CPU à faible coût. Les deux approches ne sont pas concurrentes dans ce projet : OpenPose structure la réflexion sur l'estimation de pose, MediaPipe fournit les features du classifieur de posture. Une comparaison quantitative des deux moteurs sur la même tâche de posture serait un prolongement intéressant.")
 
 
 def section_conclusion9(r: Report) -> None:
-    r.h1("8. Conclusion et perspectives")
+    r.h1("9. Conclusion et perspectives")
     r.lead("Le sujet 9 est couvert de bout en bout : prétraitement et lissage, extraction MediaPipe 33 points 3D, apprentissage KNN/SVM sur MPII, reconnaissance webcam. Le projet fournit un démonstrateur mesuré, critiquable et reproductible.")
-    r.p(f"Le SVM RBF est le meilleur modèle avec {pct(METRICS['metrics']['svm']['accuracy'])} d'accuracy et {pct(METRICS['metrics']['svm']['macro_f1'])} de F1 macro sur 78 images de test issues de vidéos disjointes ; le KNN atteint {pct(METRICS['metrics']['knn']['accuracy'])} d'accuracy. Le filtre One Euro réduit le sautillement des points de {fr(TEMPORAL['jitter']['reduction_pct'], 1)} % sur une séquence MPII perturbée et stabilise la classe prédite. La session temps réel fonctionne sur webcam et sur vidéo, à environ 33 images/s sur la vidéo de démonstration CPU.")
+    r.p(f"Le SVM RBF est le meilleur modèle avec {pct(METRICS['metrics']['svm']['accuracy'])} d'accuracy et {pct(METRICS['metrics']['svm']['macro_f1'])} de F1 macro sur 78 images de test issues de vidéos disjointes ; le KNN atteint {pct(METRICS['metrics']['knn']['accuracy'])} d'accuracy. Le filtre One Euro réduit le sautillement des points de {fr(TEMPORAL['jitter']['reduction_pct'], 1)} % sur une séquence MPII perturbée et stabilise la classe prédite. La boucle temps réel est implémentée pour la webcam et validée sur la vidéo de démonstration à environ {DEMO['smooth']['fps_moyen']:.0f} images/s avec lissage.")
     r.p("Les limites sont claires : confusion assis/debout, échantillon de test restreint, étiquettes issues d'activités MPII, absence d'évaluation sur vidéos réelles annotées, biais démographiques non mesurés. Les perspectives prioritaires sont les suivantes :")
     r.bullets([
         "**Enrichir les features** : ajouter des angles de hanche, de genou et de tronc, et des coordonnées non normalisées par la taille ; tester une fusion image + monde.",
@@ -429,7 +488,7 @@ def section_annexes9(r: Report) -> None:
 
 def build_sections(r: Report) -> None:
     section_intro(r); section_data(r); section_preprocessing(r); section_extraction(r); section_learning(r)
-    section_realtime(r); section_discussion(r); section_conclusion9(r); section_references9(r); section_annexes9(r)
+    section_realtime(r); section_validation(r); section_discussion(r); section_conclusion9(r); section_references9(r); section_annexes9(r)
 
 
 def main() -> None:
