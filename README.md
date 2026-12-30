@@ -82,6 +82,21 @@ py -3.12 scripts/webcam_demo.py --source outputs/videos/demo_posture.mp4
 > `--output chemin.mp4` enregistre la vidéo annotée. La webcam de Streamlit permet une photo ; le script
 > OpenCV assure le flux continu et l'affichage des FPS.
 
+### Vidéos de test fournies
+
+| Vidéo | Description |
+|---|---|
+| [`outputs/videos/demo_posture.mp4`](outputs/videos/demo_posture.mp4) | Vidéo source de démonstration : 3 images MPII (debout, assis, bras levés), 72 trames, 20 images/s, 3,6 s, 640 × 480. |
+| [`outputs/videos/demo_posture_annote.mp4`](outputs/videos/demo_posture_annote.mp4) | Même séquence traitée par `webcam_demo.py` : squelette MediaPipe, posture SVM lissée par One Euro et vote majoritaire, FPS affichés. |
+| [`outputs/videos/demo_posture_apercu.jpg`](outputs/videos/demo_posture_apercu.jpg) | Planche d'aperçu de la vidéo source (7 trames extraites). |
+| [`outputs/videos/demo_posture_annote_apercu.jpg`](outputs/videos/demo_posture_annote_apercu.jpg) | Planche d'aperçu de la vidéo annotée. |
+
+Pour régénérer la vidéo annotée :
+
+```powershell
+py -3.12 scripts/webcam_demo.py --source outputs/videos/demo_posture.mp4 --output outputs/videos/demo_posture_annote.mp4 --no-display
+```
+
 ## Reproduire les données et l'entraînement
 
 Les **images MPII brutes ne sont pas versionnées** (taille et droits des images) ; elles sont restaurées

@@ -146,8 +146,10 @@ def run_source(
                 inst_fps = 1000.0 / max(record["pose_latency_ms"], 1.0)
                 display_times.append(inst_fps)
             fps_text = sum(display_times[-15:]) / max(len(display_times[-15:]), 1)
-            cv2.putText(annotated, f"MediaPipe 33 pts · {fps_text:.1f} fps", (int(annotated.shape[1] * 0.67), int(annotated.shape[0] * 0.04) + 18),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.48, (250, 247, 240), 1, cv2.LINE_AA)
+            overlay = f"MediaPipe 33 pts | {fps_text:.1f} fps"
+            (overlay_w, _), _ = cv2.getTextSize(overlay, cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1)
+            cv2.putText(annotated, overlay, (max(12, annotated.shape[1] - overlay_w - 14), 24),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.45, (250, 247, 240), 1, cv2.LINE_AA)
             if writer is not None:
                 if annotated.shape[1] != width or annotated.shape[0] != height:
                     annotated = cv2.resize(annotated, (width, height))
